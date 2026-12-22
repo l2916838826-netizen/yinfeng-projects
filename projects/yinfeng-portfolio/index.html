@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ee"><title>刘胤峰 · 个人档案 / YINFENG</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="effects.css">
+<script defer src="assets/three.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/><path d="M18 2v7m-3.5-3.5h7"/></symbol>
+<symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M4 4h2m5 0h2m5 0h2M4 12h2m5 0h2m5 0h2M4 20h2m5 0h2m5 0h2" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10zM2 7.5l10 5.6 10-5.6M12 13v10M7 5l10 5.5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 19V5h7l3 3h9v3M2 19l3-8h18l-3 8zM10 13l-1 4m5-4-1 4"/></symbol>
+<symbol id="id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="1"/><circle cx="8" cy="11" r="2"/><path d="M5 17q3-6 6 0m2-7h6m-6 4h5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 0Q11 10 21 12 11 13 10 24 9 14 0 12 9 10 10 0M20 0Q20 4 24 5 20 6 20 10 19 6 15 5 19 4 20 0"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" d="m6 15 5-5 7-2-5 5z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-15v20m5-15v10m4-7v4"/></symbol>
+<symbol id="picture" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12-4 23 12 12 28 1 12"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M5 6c-8 6-1 11 7 11s15-5 7-11M9 13l4 4-4 4M12 2v7"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 9C14-9 26 8 21 15S7 26 3 9zM6 10C16-3 22 11 17 16S8 18 6 10zM10 11q4-7 5 1t-5-1"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/><circle cx="12" cy="12" r="6" stroke-width="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm12 1h5v5h-5z"/></symbol>
+</svg>
+<main id="home">
+<div class="sky" aria-hidden="true"><div class="sun"></div><div class="azimuth"></div><div class="outerArc"></div></div>
+<svg class="mountains" preserveAspectRatio="none" viewBox="0 0 1000 320" aria-hidden="true"></svg>
+<div class="stars" aria-hidden="true"></div>
+<div id="world" aria-label="可拖拽旋转的三维场景"></div>
+<header>
+<a class="brand" href="#home"><img src="assets/mark.svg" alt=""><div>个人档案<small>YINFENG ↗</small></div></a>
+<button id="nav" aria-expanded="false"><i data-i="compass"></i>导航<span>⌄</span></button>
+<div class="tools"><time></time><button id="light" aria-pressed="false" title="切换夜景"><i data-i="moon"></i></button><button id="audio" title="界面音效" aria-pressed="false"><i data-i="sound"></i></button><button id="hide" title="隐藏界面" aria-pressed="false"><i data-i="eye"></i></button><button id="fullbtn" title="全屏"><i data-i="full"></i></button><button id="settings" title="场景设置" aria-expanded="false"><i data-i="gear"></i></button></div>
+</header>
+<div class="intro">
+<div class="micro"><b class="hatch"></b> PERSONAL ARCHIVE</div>
+<h1><svg viewBox="0 0 659 106" aria-label="YINFENG" role="img"><g fill="currentColor">
+<path d="M0 3h35l19 35L73 3h34L69 66v37H38V66zM112 3h31v100h-31zM156 3h30l40 54V3h29v100h-29l-41-54v54h-29zM268 3h80v25h-49v16h43v24h-43v35h-31zM358 3h81v24h-51v14h47v23h-47v15h52v24h-82zM451 3h30l40 54V3h29v100h-29l-41-54v54h-29zM655 15l-16 21c-20-16-49-10-49 17 0 19 15 31 38 24V65h-21V44h50v47c-43 30-99 11-99-38 0-49 55-68 97-38"/></g></svg></h1>
+<div class="subtitle"><strong>刘胤峰</strong><span>全栈开发 &nbsp; / &nbsp; JAVA 后端</span></div>
+<button class="primary cut" data-go="projects"><i data-i="grid"></i>进入项目<kbd>P</kbd><i data-i="arrow"></i><i data-i="arrow"></i></button>
+</div>
+<div class="points">
+<a href="#projects" class="point selected"><i data-i="folder"></i><div><small>PROJECTS &nbsp; 01</small>项目档案</div><em></em></a>
+<a href="#skills" class="point"><i data-i="star"></i><div><small>SKILLS &nbsp; 02</small>技术栈</div><em></em></a>
+<a href="#resume" class="point"><i data-i="id"></i><div><small>RESUME &nbsp; 03</small>个人简历</div><em></em></a>
+</div>
+<div class="profile">A <svg viewBox="0 0 180 40"></svg> A′</div>
+<footer>
+<div class="sceneInfo"><b id="num">01</b><small>/ 03</small><div><small id="code">OBSERVATORY</small><strong id="sceneName">云端观测站</strong></div></div>
+<div class="arrows"><button title="上一场景" id="prev"><i data-i="arrow"></i></button><button title="下一场景" id="next"><i data-i="arrow"></i></button></div>
+<input type="range" min="0" max="360" value="0" id="angle" aria-label="场景旋转角度">
+<div class="modes"><button data-mode="0" class="active"><i data-i="cube"></i>白模</button><button data-mode="1"><i data-i="cube"></i>线稿</button><button data-mode="2"><i data-i="map"></i>地形</button><button data-mode="3"><i data-i="layers"></i>分层</button></div>
+<div class="hint"><i data-i="rotate"></i>拖拽旋转 <output>000°</output></div><button class="round" id="resetBtn" title="重置视角"><i data-i="reset"></i></button>
+</footer>
+<div id="options" hidden><strong>场景设置</strong><label>自动旋转<input id="auto" type="checkbox"></label><label>场景动画<input id="motion" type="checkbox" checked></label><label>模型缩放<input type="range" min="70" max="145" value="100" id="zoom"></label></div>
+<div id="menu" hidden><nav><a href="#home">首页</a><a href="#projects">项目档案</a><a href="#skills">技术栈</a><a href="#resume">个人简历</a></nav></div>
+</main>
+<section id="projects" hidden>
+<div id="object"><div class="axis" aria-hidden="true"></div></div>
+<div class="sectionTitle"><small><b class="hatch"></b>01 / PROJECTS</small><h2>项目档案</h2></div>
+<div class="objtools"><button id="spin"><i data-i="rotate"></i>自动旋转</button><span><i data-i="rotate"></i> 拖拽旋转 · 滚轮缩放</span></div>
+<div id="gallery" hidden>
+ <div class="capture-space"><button class="capture" aria-label="放大运行截图"><img alt="" draggable="false"><span><i data-i="full"></i></span></button></div>
+ <div class="shot-meta">
+  <div aria-live="polite"><div><small></small><strong></strong></div><p></p></div>
+  <div class="browse"><button title="上一张截图"><i data-i="arrow"></i></button><button title="下一张截图"><i data-i="arrow"></i></button></div>
+ </div>
+</div>
+<article><div class="micro"><b class="hatch"></b><span id="medium"></span> / <span id="pnum"></span></div><h3></h3>
+<div class="switch"><button title="上个项目"><i data-i="arrow"></i></button><div><small></small><h4></h4></div><button title="下个项目"><i data-i="arrow"></i></button></div>
+<p></p><div id="tags"></div>
+<div class="actions"><button id="cloud"><i data-i="dots"></i>点云</button><button id="wire"><i data-i="cube"></i>线稿</button><button id="split"><i data-i="layers"></i>分解</button><button id="restore"><i data-i="reset"></i>复位</button></div>
+<div id="frames" hidden></div>
+<div class="project-links"><button id="showShots" aria-controls="gallery" aria-pressed="false"></button><button class="detail cut">项目详情 ↗</button></div>
+<div id="tabs" aria-label="选择项目"></div></article>
+</section>
+<section id="skills" hidden><div class="sectionTitle"><small><b class="hatch"></b>02 / SKILLS</small><h2>技术栈</h2></div>
+<div class="skillsBody"><div class="dial"><div class="scope"></div><svg viewBox="-150 -150 300 300"></svg><b>JAVA<br>PYTHON</b></div><div id="stack"></div></div></section>
+<section id="resume" hidden><div class="sectionTitle"><small><b class="hatch"></b>03 / RESUME</small><h2>个人简历</h2></div>
+<div class="lanyard"><div></div></div><div class="ghost">YINFENG</div>
+<div class="badgeBox"><div id="badge" tabindex="0" role="button" aria-label="翻转档案卡">
+<div class="front"><div><img alt="" src="assets/mark.svg">PERSONAL<br>ARCHIVE <span>LY / 01</span></div><div class="photo"><span>LY / 01</span></div><strong>刘胤峰</strong><small>FULL-STACK DEVELOPER</small><div class="barcode"></div></div>
+<div class="back"><b>个人档案</b><small>LIU YINFENG / 2028</small><p>上海建桥学院<br>计算机科学与技术 · 本科</p><p>校级二等奖学金<br>蓝桥杯省赛三等奖</p><p>全栈开发 / Java 后端</p><div class="barcode"></div></div>
+</div></div>
+<div class="resumeTools"><button id="flip"><i data-i="rotate"></i>翻到背面</button><button id="read">查看说明 ↗</button></div>
+<div class="mail"><span>公开源码版已移除个人简历附件与联系方式</span></div></section>
+<div class="subnav" hidden><a href="#home" title="首页"><i data-i="cube"></i></a><a href="#projects" title="项目档案"><i data-i="folder"></i></a><a href="#skills" title="技术栈"><i data-i="star"></i></a><a href="#resume" title="个人简历"><i data-i="id"></i></a></div>
+<a class="close" href="#home" title="返回首页" hidden>×</a>
+<dialog><button class="close" title="关闭">×</button><div id="content"></div></dialog>
+<dialog id="lightbox" aria-label="浏览运行截图">
+ <div class="lb-head"><b class="hatch"></b><strong></strong><button class="dismiss" title="关闭大图">×</button></div>
+ <div class="lb-scroll"><img alt="" draggable="false"></div>
+ <div class="lb-foot"><div class="browse"><button title="上一张截图"><i data-i="arrow"></i></button><output aria-live="polite"></output><button title="下一张截图"><i data-i="arrow"></i></button></div>
+  <span class="lb-hint"></span><div class="lb-zoom"><button title="缩小">−</button><button title="适应窗口">适应</button><button title="放大">＋</button></div>
+ </div>
+</dialog>
+</body></html>

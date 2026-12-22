@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健身房会员管理系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- 登录页 -->
+  <div id="login-view" class="login-view hidden">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+        </svg>
+      </div>
+      <h1>健身房会员管理系统</h1>
+      <p class="login-sub">会员 · 教练 · 课程 · 预约 · 营收 一体化管理</p>
+      <form id="login-form">
+        <label>账号
+          <input type="text" id="login-username" value="admin" autocomplete="username" required>
+        </label>
+        <label>密码
+          <input type="password" id="login-password" placeholder="默认 admin123" autocomplete="current-password" required>
+        </label>
+        <div id="login-error" class="login-error"></div>
+        <button type="submit" class="btn btn-block">登 录</button>
+      </form>
+      <p class="login-hint">演示账号：admin / admin123</p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+            <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">健身房管理</div>
+          <div class="brand-sub">Gym Management</div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer">
+        <span id="current-user"></span>
+        <button id="logout-btn" class="btn-logout" title="退出登录">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+          退出
+        </button>
+      </div>
+    </aside>
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

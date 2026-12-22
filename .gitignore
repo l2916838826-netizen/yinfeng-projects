@@ -1,0 +1,54 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+credentials*.json
+secrets*.json
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Java / Eclipse
+target/
+*.class
+*.war
+*.ear
+.metadata/
+.recommenders/
+
+# Dependencies and generated assets
+node_modules/
+*.zip
+*.7z
+
+# Private documents and embedded resume data
+resume.pdf
+resume-data.js
+*.docx
+*.doc
+*.pptx
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

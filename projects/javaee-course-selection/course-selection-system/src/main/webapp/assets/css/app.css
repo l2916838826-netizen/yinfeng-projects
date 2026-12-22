@@ -1,0 +1,588 @@
+/*
+ * 尽量简陋的课程作业样式。
+ * 不使用渐变、阴影、动画或装饰图形，仅保留基本的排版、边框和按钮。
+ */
+body {
+    margin: 12px;
+    color: #000;
+    background: #fff;
+    font: 14px/1.5 "Microsoft YaHei", Arial, sans-serif;
+}
+
+a {
+    color: #0645ad;
+}
+
+input,
+select,
+button {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 4px 10px;
+    color: #000;
+    border: 1px solid #888;
+    border-radius: 0;
+    background: #e9e9e9;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.btn-small {
+    padding: 2px 7px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.alert {
+    margin-bottom: 10px;
+    padding: 7px 10px;
+    border: 1px solid #999;
+    background: #f5f5f5;
+}
+
+.alert-error {
+    color: #a00;
+}
+
+.muted,
+.block-sub,
+.table-count,
+.page-intro p,
+.form-note,
+.mini-course-card p,
+.mini-course-card > small {
+    color: #555;
+}
+
+.eyebrow {
+    display: none;
+}
+
+/* 登录页 */
+.login-panel {
+    width: min(420px, 100%);
+    margin: 40px auto;
+}
+
+.login-story,
+.story-orbit {
+    display: none;
+}
+
+.login-form-wrap h2 {
+    margin-bottom: 6px;
+}
+
+.role-switch {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.role-option {
+    padding: 4px 7px;
+    border: 1px solid #aaa;
+}
+
+.role-content small {
+    display: none;
+}
+
+.field {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.field > span {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.field input,
+.field select,
+.inline-grade-form input {
+    width: 100%;
+    padding: 4px;
+    border: 1px solid #999;
+    font: inherit;
+}
+
+.demo-accounts {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #ccc;
+}
+
+.demo-title {
+    margin-bottom: 5px;
+}
+
+.demo-chip {
+    display: block;
+    width: 100%;
+    margin: 3px 0;
+    padding: 4px;
+    border: 1px solid #aaa;
+    background: #f5f5f5;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.demo-chip span {
+    margin-left: 8px;
+}
+
+.login-footer {
+    margin-top: 20px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* 三端页面 */
+.app-shell {
+    display: flex;
+    min-height: calc(100vh - 24px);
+}
+
+.sidebar {
+    width: 190px;
+    flex: 0 0 190px;
+    padding: 12px;
+    border-right: 1px solid #999;
+    background: #f2f2f2;
+}
+
+.sidebar-brand {
+    display: block;
+    margin-bottom: 12px;
+    color: #000;
+    font-weight: 700;
+}
+
+.brand-icon,
+.nav-icon,
+.role-dot,
+.sidebar-tip {
+    display: none;
+}
+
+.sidebar-role {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #bbb;
+}
+
+.sidebar-role > span:last-child {
+    display: block;
+}
+
+.sidebar-role small {
+    display: block;
+    color: #555;
+}
+
+.side-nav a {
+    display: block;
+    padding: 4px 0;
+}
+
+.side-nav a.active {
+    color: #000;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.nav-caption {
+    display: block;
+    margin-bottom: 3px;
+    color: #555;
+}
+
+.sidebar-logout {
+    display: block;
+    margin-top: 15px;
+}
+
+.main-panel {
+    min-width: 0;
+    flex: 1;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #999;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-user > span:last-child {
+    display: block;
+}
+
+.topbar-user b,
+.topbar-user small {
+    display: block;
+}
+
+.topbar-user small {
+    color: #555;
+}
+
+.avatar {
+    display: inline-block;
+    padding: 3px 6px;
+    border: 1px solid #999;
+}
+
+.content-area {
+    padding: 16px;
+}
+
+.welcome-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #bbb;
+}
+
+.welcome-card h2 {
+    margin-bottom: 4px;
+    font-size: 22px;
+}
+
+.welcome-card p {
+    margin-bottom: 0;
+}
+
+.welcome-number {
+    white-space: nowrap;
+}
+
+.welcome-number strong {
+    font-size: 24px;
+}
+
+.stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.stat-card {
+    display: inline-block;
+}
+
+.stat-icon {
+    display: none;
+}
+
+.stat-card > div {
+    display: inline;
+}
+
+.stat-card small {
+    margin-right: 4px;
+}
+
+.stat-card strong {
+    font-size: 16px;
+}
+
+.panel {
+    margin-bottom: 16px;
+    border: 1px solid #aaa;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px;
+    border-bottom: 1px solid #aaa;
+    background: #eee;
+}
+
+.panel-head h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 6px 8px;
+    border: 1px solid #bbb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f2f2f2;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.code-tag {
+    font-family: Consolas, monospace;
+}
+
+.block-sub,
+.block-main {
+    display: block;
+}
+
+.block-sub {
+    font-size: 12px;
+}
+
+.status::before {
+    content: none;
+}
+
+.status.danger,
+.danger-text {
+    color: #a00;
+}
+
+.status.success,
+.status.success::before {
+    color: #060;
+}
+
+.empty-cell {
+    padding: 20px;
+    color: #555;
+    text-align: center;
+}
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.page-intro h2 {
+    margin-bottom: 3px;
+    font-size: 20px;
+}
+
+.page-intro p {
+    margin-bottom: 0;
+}
+
+/* 选课页 */
+.selection-layout,
+.admin-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.enroll-card {
+    width: 260px;
+    flex: 0 0 260px;
+    padding: 10px;
+    border: 1px solid #999;
+}
+
+.enroll-card h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.stack-form {
+    display: block;
+}
+
+.form-note {
+    margin-top: 10px;
+    padding-top: 7px;
+    border-top: 1px solid #ccc;
+    font-size: 12px;
+}
+
+.form-note > span {
+    display: none;
+}
+
+.form-note p {
+    margin: 0;
+}
+
+.selection-layout > .panel,
+.admin-layout > .panel {
+    min-width: 0;
+    flex: 1;
+}
+
+.editor-panel {
+    width: 330px;
+    flex: 0 0 330px !important;
+}
+
+.editor-panel form {
+    padding: 10px;
+}
+
+.field-row {
+    display: flex;
+    gap: 8px;
+}
+
+.field-row .field {
+    flex: 1;
+}
+
+.check-field {
+    display: block;
+    margin: 4px 0 10px;
+}
+
+.check-field span {
+    display: inline;
+}
+
+.check-field small {
+    display: block;
+    color: #555;
+}
+
+.action-row,
+.inline-action-form,
+.inline-grade-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+.text-button {
+    padding: 1px 4px;
+    color: #0645ad;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* 教师页 */
+.mini-course-grid {
+    margin-bottom: 10px;
+}
+
+.mini-course-card {
+    display: inline-block;
+    width: 30%;
+    min-width: 190px;
+    margin: 0 8px 8px 0;
+    padding: 8px;
+    border: 1px solid #aaa;
+    vertical-align: top;
+}
+
+.mini-course-card h3 {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.mini-course-card p {
+    margin-bottom: 5px;
+}
+
+.progress-line {
+    display: none;
+}
+
+.inline-grade-form input {
+    width: 75px;
+}
+
+@media (max-width: 850px) {
+    body {
+        margin: 6px;
+    }
+
+    .app-shell,
+    .selection-layout,
+    .admin-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: auto;
+        padding: 8px;
+        border-right: 0;
+        border-bottom: 1px solid #999;
+    }
+
+    .side-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .sidebar-logout {
+        margin-top: 8px;
+    }
+
+    .enroll-card,
+    .editor-panel {
+        width: auto;
+        margin-bottom: 14px;
+    }
+
+    .mini-course-card {
+        width: auto;
+    }
+
+    .welcome-card,
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,78 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" scope="request"/>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${viewTitle}"/> - 学生选课系统</title>
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="${ctx}${loginUser.role == 'STUDENT' ? '/student/home' : loginUser.role == 'TEACHER' ? '/teacher/home' : '/admin/home'}">
+            <span class="brand-icon">JQ</span>
+            <span><b>建桥教务</b><small>Course Center</small></span>
+        </a>
+        <div class="sidebar-role">
+            <span class="role-dot"></span>
+            <span>
+                <b><c:out value="${loginUser.displayName}"/></b>
+                <small>
+                    <c:choose>
+                        <c:when test="${loginUser.role == 'STUDENT'}">学生账号</c:when>
+                        <c:when test="${loginUser.role == 'TEACHER'}">教师账号</c:when>
+                        <c:otherwise>系统管理员</c:otherwise>
+                    </c:choose>
+                </small>
+            </span>
+        </div>
+        <nav class="side-nav">
+            <span class="nav-caption">工作台</span>
+            <c:if test="${loginUser.role == 'STUDENT'}">
+                <a href="${ctx}/student/home" class="${activeNav == 'home' ? 'active' : ''}">
+                    <span class="nav-icon">⌂</span><span>我的课程</span>
+                </a>
+                <a href="${ctx}/student/courses" class="${activeNav == 'courses' ? 'active' : ''}">
+                    <span class="nav-icon">＋</span><span>在线选课</span>
+                </a>
+            </c:if>
+            <c:if test="${loginUser.role == 'TEACHER'}">
+                <a href="${ctx}/teacher/home" class="${activeNav == 'grades' ? 'active' : ''}">
+                    <span class="nav-icon">✎</span><span>成绩管理</span>
+                </a>
+            </c:if>
+            <c:if test="${loginUser.role == 'ADMIN'}">
+                <a href="${ctx}/admin/home" class="${activeNav == 'admin' ? 'active' : ''}">
+                    <span class="nav-icon">▦</span><span>课程维护</span>
+                </a>
+            </c:if>
+        </nav>
+        <div class="sidebar-tip">
+            <span>数据库</span>
+            <b>SQL Server</b>
+            <small>本地实例 · 数据已实时同步</small>
+        </div>
+        <a class="sidebar-logout" href="${ctx}/logout"><span>↪</span> 退出登录</a>
+    </aside>
+
+    <main class="main-panel">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">JAVAEE COURSE SYSTEM</span>
+                <h1><c:out value="${viewTitle}"/></h1>
+            </div>
+            <div class="topbar-user">
+                <span class="avatar"><c:out value="${fn:substring(loginUser.displayName, 0, 1)}"/></span>
+                <span><b><c:out value="${loginUser.displayName}"/></b><small>在线</small></span>
+            </div>
+        </header>
+        <div class="content-area">
+            <c:if test="${not empty flashMessage}">
+                <div class="alert alert-${flashType}"><c:out value="${flashMessage}"/></div>
+            </c:if>
+            <c:if test="${not empty loadError}">
+                <div class="alert alert-error"><c:out value="${loadError}"/></div>
+            </c:if>

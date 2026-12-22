@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CBELMS 跨境电商物流管理系统">
+  <title>CBELMS · 跨境电商物流管理系统</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/login3d.css">
+  <link rel="stylesheet" href="/static/interactions.css">
+</head>
+<body>
+  <section id="login-view" class="login-shell login-space">
+    <canvas id="globe-canvas" aria-label="可旋转的跨境物流地球与运输网络"></canvas>
+    <div class="space-vignette" aria-hidden="true"></div>
+
+    <header class="login-brand">
+      <div class="brand-mark">CB</div>
+      <div>
+        <strong>CBELMS</strong>
+        <span>跨境电商物流运营系统</span>
+      </div>
+    </header>
+
+    <div class="scene-copy">
+      <p class="eyebrow">GLOBAL LOGISTICS NETWORK</p>
+      <h1>让每一票跨境包裹<br>清晰、可控、可追溯</h1>
+      <p>地球上的枢纽与航线来自系统当前订单。拖动旋转、滚轮缩放，点击枢纽或弧线查看实时业务信息。</p>
+      <div class="network-stats" id="network-stats">
+        <div><strong id="network-total">—</strong><span>系统订单</span></div>
+        <div><strong id="network-hubs">—</strong><span>活跃枢纽</span></div>
+        <div><strong id="network-routes">—</strong><span>运输线路</span></div>
+        <div><strong id="network-active">—</strong><span>流转中订单</span></div>
+      </div>
+    </div>
+
+    <aside class="network-info" id="network-info" aria-live="polite" hidden>
+      <button type="button" class="network-close" id="network-close" aria-label="关闭信息">×</button>
+      <p class="network-type" id="network-type">物流节点</p>
+      <h2 id="network-name">请选择枢纽或线路</h2>
+      <p class="network-region" id="network-region"></p>
+      <p class="network-description" id="network-description"></p>
+      <dl class="network-metrics" id="network-metrics"></dl>
+      <p class="network-channels" id="network-channels"></p>
+    </aside>
+
+    <div class="scene-hint" id="scene-hint">
+      <span><i class="mouse-icon"></i>拖动旋转</span>
+      <span><i class="wheel-icon"></i>滚轮缩放</span>
+      <span><i class="click-icon"></i>点击查看</span>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>登录运营工作台</h2>
+        <p class="muted">进入订单、仓储、运输、轨迹与结算一体化工作台。</p>
+        <form id="login-form">
+          <label>登录名<input name="username" autocomplete="username" value="admin" required></label>
+          <label>密码<input name="password" type="password" autocomplete="current-password" value="admin123" required></label>
+          <button class="btn primary block" type="submit">进入系统 <span>→</span></button>
+        </form>
+        <div id="login-error" class="form-error" hidden></div>
+        <div class="demo-accounts">
+          <span>演示账号</span>
+          <button data-account="admin|admin123">管理员</button>
+          <button data-account="operator|op123456">操作员</button>
+          <button data-account="finance|fin123456">财务</button>
+          <button data-account="seller01|seller123">客户</button>
+        </div>
+      </div>
+      <div class="network-status" id="network-status" role="status">
+        <i></i><span>正在连接订单网络…</span>
+      </div>
+      <p class="copyright">CBELMS V1.0 · 数据均为脱敏聚合结果</p>
+    </div>
+  </section>
+
+  <section id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">CB</div>
+        <div><strong>CBELMS</strong><span>跨境物流运营台</span></div>
+      </div>
+      <nav id="main-nav" aria-label="主菜单"></nav>
+      <div class="side-foot">
+        <div class="status-dot"></div>
+        <div><strong>服务运行中</strong><span>本地演示环境</span></div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <main class="main-shell">
+      <div id="route-progress" class="route-progress" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="top-title">
+          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="打开菜单" aria-expanded="false">☰</button>
+          <div class="top-title-text">
+            <p id="page-kicker" class="eyebrow">OPERATIONS OVERVIEW</p>
+            <h1 id="page-title">运营看板</h1>
+          </div>
+        </div>
+        <form id="global-search" class="global-search" role="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="global-search-input" name="keyword" autocomplete="off" placeholder="搜索订单号、客户或运单" aria-label="全局订单搜索">
+          <kbd>/</kbd>
+        </form>
+        <div class="top-actions">
+          <span id="current-time" class="current-time"></span>
+          <button class="icon-btn" id="shortcut-help" type="button" title="快捷键" aria-label="查看快捷键">?</button>
+          <button class="user-chip" id="user-menu">
+            <span id="user-avatar">管</span>
+            <span><strong id="user-name">系统管理员</strong><small id="user-role">系统管理员</small></span>
+          </button>
+          <button id="logout-btn" class="icon-btn" title="退出登录" aria-label="退出登录">↪</button>
+        </div>
+      </header>
+      <div id="global-error" class="global-error" hidden></div>
+      <div id="content" class="content-area">
+        <div class="page-loading"><div class="spinner"></div><p>正在加载业务数据…</p></div>
+      </div>
+    </main>
+  </section>
+
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/static/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <script src="/static/app.js"></script>
+  <script type="module" src="/static/globe.js"></script>
+</body>
+</html>
