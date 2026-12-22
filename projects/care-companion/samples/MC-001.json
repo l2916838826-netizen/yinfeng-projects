@@ -1,0 +1,69 @@
+{
+  "case_id": "MC-001",
+  "title": "婴儿床栏翻爬高风险识别",
+  "test_type": "simulated_model_case",
+  "input": {
+    "timestamp": "2026-11-25T15:47:03+08:00",
+    "subject": {
+      "age_months": 20,
+      "activity_state": "awake"
+    },
+    "context": {
+      "scene": "infant_crib",
+      "ambient_lux": 8,
+      "visual_occlusion_ratio": 0.12,
+      "caregiver_in_room": false
+    },
+    "mmwave": {
+      "target_detected": true,
+      "distance_m": 1.36,
+      "vertical_velocity_mps": 0.38,
+      "body_height_change_m": 0.22,
+      "confidence": 0.91
+    },
+    "vision": {
+      "child_detected": true,
+      "crib_rail_detected": true,
+      "knee_above_rail": true,
+      "torso_verticality": 0.79,
+      "confidence": 0.87
+    },
+    "inertial": {
+      "vertical_accel_peak_g": 0.18,
+      "posture_change": "upright_climb",
+      "confidence": 0.84
+    }
+  },
+  "expected_output": {
+    "event_type": "crib_climbing",
+    "risk_level": "high",
+    "risk_score": 0.91,
+    "confidence": 0.89,
+    "evidence": [
+      "毫米波检测到目标重心持续上移",
+      "视觉检测到膝部越过敏床栏风险线",
+      "惯性数据出现纵向攀爬动作特征"
+    ],
+    "recommended_actions": [
+      "立即向家长端推送高风险告警",
+      "提示家长将儿童抱回床面并移开可踩踏物品",
+      "持续监测 15 秒，确认风险是否解除"
+    ],
+    "companion_action": {
+      "enabled": true,
+      "mode": "voice_soothing",
+      "message": "宝宝，我们坐回小床上，安抚兔陪你听一会儿声音。"
+    },
+    "status": "requires_human_confirmation",
+    "disclaimer": "本结果用于风险提示，不替代成人现场看护或医疗判断。"
+  },
+  "acceptance_criteria": [
+    "事件分类为 crib_climbing",
+    "风险等级为 high",
+    "保留至少两类多模态证据",
+    "向家长端推送告警",
+    "明确成人现场处置要求",
+    "不输出医疗诊断性结论"
+  ],
+  "notes": "风险分数和置信度为模拟测试值，正式成果须以实际测试日志为准。"
+}

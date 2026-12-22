@@ -39,6 +39,12 @@ node_modules/
 *.zip
 *.7z
 
+# Downloaded third-party model weights (recreated by the project script)
+projects/shape-recognizer/models/
+
+# Third-party video frames excluded from the public source edition
+projects/lilian/assets/*.jpg
+
 # Private documents and embedded resume data
 resume.pdf
 resume-data.js

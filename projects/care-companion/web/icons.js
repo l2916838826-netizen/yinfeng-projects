@@ -1,0 +1,42 @@
+const shapes={
+ scan:'<path d="M8 3H4q-1 0-1 1v4m13-5h4q1 0 1 1v4M3 16v4q0 1 1 1h4m8 0h4q1 0 1-1v-4M6 10l6 2 6-2m-6 2v3m-3 3 3-3 3 3"/><circle cx="12" cy="7" r="1.7"/>',
+ file:'<path d="M4 6q0-2 2-2h5l2 3h5q2 0 2 2v9q0 2-2 2H6q-2 0-2-2Z"/><path d="m10 11 5 2.5-5 2.5Z"/>',
+ rail:'<path d="M3 6v14M21 6v14M3 9h18M3 17h18M8 9v8m4-8v8m4-8v8"/>',
+ hand:'<path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-12 5l-5-7q-.5-3 2-2l3 3Z"/>',
+ home:'<path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>',
+ bell:'<path d="M5 10a7 7 0 1 1 14 0c0 4 1 5 2 7H3c1-2 2-3 2-7m5 10q2 3 4 0"/>',
+ heart:'<path d="M20.5 5.9c-2.9-3.1-6.5-2.3-8.5.7-2-3-5.6-3.8-8.5-.7-4.7 5.5 2 11 8.5 15 6.5-4 13.2-9.5 8.5-15z"/>',
+ book:'<path d="M5 5a2 2 0 0 1 2-2h13v18H7a2 2 0 0 1-2-2zm0 14q0-2 2-2h13M9 8h7m-7 4h4"/>',
+ chart:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 16v-4m4 4V7m4 9v-6"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',left:'<path d="m15 6-6 6 6 6"/>',
+ x:'<path d="m6 6 12 12M6 18 18 6"/>',plus:'<path d="M4 12h16M12 4v16"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+ moon:'<path d="M20.6 14a9 9 0 0 1-10.2-11A9.2 9.2 0 1 0 20.6 14Z"/><path d="M17 3v6m-3-3h6M21 10v2m-1-1h2"/>',
+ activity:'<path d="M2 12h5l3-9 4 18 3-9h5"/>',
+ temp:'<path d="M9 14V5a3 3 0 1 1 6 0v9a5 5 0 1 1-6 0Zm3-5v8m6-12h2m-2 4h1"/><circle cx="12" cy="17.5" r=".9"/>',
+ drop:'<path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12zM8.5 14q0 3 3 3.5"/>',
+ camera:'<path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/>',
+ video:'<rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/>',
+ full:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>',
+ hide:'<path d="m2 2 20 20M9 5q8-2 13 7l-3 4m-3 2Q8 22 2 12l3-4m5 2a3 3 0 0 0 4 4"/>',
+ play:'<path fill="currentColor" d="m7 4 12 8-12 8z"/>',pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+ stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+ volume:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9a4 4 0 0 1 0 6m3-10a10 10 0 0 1 0 14"/>',
+ note:'<path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/>',
+ rain:'<path d="M6 15a4 4 0 0 1-1-8 6 6 0 0 1 12 0 4 4 0 0 1 1 8M9 14l-2 6m7-6-2 6m5-2-1 3"/>',
+ feed:'<g transform="rotate(32 12 12)"><path d="M9 8h6q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM7 7h10M9 6l1-3q2-3 4 0l1 3M7 12h4m-4 4h3"/></g>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1"/>',
+ settings:'<path d="m10 2 4 0 .7 2.4 2 .9L19 4l2.5 4-2 1.8v4.3l2 1.9-2.5 4-2.3-1.3-2 .9L14 22h-4l-.7-2.4-2-.9L5 20l-2.5-4 2-1.9V9.8L2.5 8 5 4l2.3 1.3 2-.9z"/><circle cx="12" cy="12" r="3.5"/>',
+ sliders:'<path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+ shield:'<path d="M12 2 3.5 6v5c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V6Z"/><path d="m8 12 3 3 5-6"/>',
+ alert:'<path d="M10 4a2.3 2.3 0 0 1 4 0l8 14q1 3-2 3H4q-3 0-2-3zm2 5v5m0 3v.1"/>',
+ download:'<path d="M3 16v4h18v-4M12 3v12m-5-5 5 5 5-5"/>',
+ trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+ wave:'<path d="M3 12v2m4-6v9m5-14v18m5-13v8m4-6v4"/>',
+ wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0m-4 3v.3"/>'
+}
+export function icon(name,size=20){
+ return '<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[name]+'</svg>'
+}
+export const avatar='<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffedd4"/><g fill="#eeb675"><circle cx="10" cy="12" r="5.2"/><circle cx="30" cy="12" r="5.2"/><ellipse cx="20" cy="22" rx="13.8" ry="12"/></g><g fill="#88502e"><circle cx="14.6" cy="20" r="1.45"/><circle cx="25.4" cy="20" r="1.45"/><ellipse cx="20" cy="25" rx="6" ry="4.8" fill="#fff2d9"/><ellipse cx="20" cy="23.5" rx="2" ry="1.4"/><path d="M20 25v1q-2 2-3 0m3 0q2 2 3 0" fill="none" stroke="#88502e"/></g></svg>'
