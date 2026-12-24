@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f4ee"><title>刘胤峰 · 个人档案 / YINFENG</title>
+<meta name="theme-color" content="#f5f4ee">
+<meta name="description" content="刘胤峰的全栈开发作品集。浏览 Java、Python 和 Three.js 项目的交互模型、运行截图、技术实现与 GitHub 源码。">
+<title>刘胤峰 · 全栈开发作品集 / YINFENG</title>
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="effects.css">
-<script defer src="assets/three.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+<script defer src="assets/three.js"></script><script defer src="model.js"></script>
+<script defer src="projects.js"></script><script defer src="app.js"></script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="source" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M10 7l3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/><path d="M18 2v7m-3.5-3.5h7"/></symbol>
 <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
 <symbol id="dots" viewBox="0 0 24 24"><path d="M4 4h2m5 0h2m5 0h2M4 12h2m5 0h2m5 0h2M4 20h2m5 0h2m5 0h2" stroke-width="3" stroke-linecap="round"/></symbol>
@@ -32,16 +38,20 @@
 <div class="stars" aria-hidden="true"></div>
 <div id="world" aria-label="可拖拽旋转的三维场景"></div>
 <header>
-<a class="brand" href="#home"><img src="assets/mark.svg" alt=""><div>个人档案<small>YINFENG ↗</small></div></a>
-<button id="nav" aria-expanded="false"><i data-i="compass"></i>导航<span>⌄</span></button>
+<a class="brand" href="#home"><img src="assets/mark.svg" alt=""><div>个人作品集<small>YINFENG ↗</small></div></a>
+<button id="nav" aria-expanded="false" aria-controls="menu"><i data-i="compass"></i>导航<span>⌄</span></button>
 <div class="tools"><time></time><button id="light" aria-pressed="false" title="切换夜景"><i data-i="moon"></i></button><button id="audio" title="界面音效" aria-pressed="false"><i data-i="sound"></i></button><button id="hide" title="隐藏界面" aria-pressed="false"><i data-i="eye"></i></button><button id="fullbtn" title="全屏"><i data-i="full"></i></button><button id="settings" title="场景设置" aria-expanded="false"><i data-i="gear"></i></button></div>
 </header>
 <div class="intro">
-<div class="micro"><b class="hatch"></b> PERSONAL ARCHIVE</div>
+<div class="micro"><b class="hatch"></b> DEVELOPER PORTFOLIO</div>
 <h1><svg viewBox="0 0 659 106" aria-label="YINFENG" role="img"><g fill="currentColor">
 <path d="M0 3h35l19 35L73 3h34L69 66v37H38V66zM112 3h31v100h-31zM156 3h30l40 54V3h29v100h-29l-41-54v54h-29zM268 3h80v25h-49v16h43v24h-43v35h-31zM358 3h81v24h-51v14h47v23h-47v15h52v24h-82zM451 3h30l40 54V3h29v100h-29l-41-54v54h-29zM655 15l-16 21c-20-16-49-10-49 17 0 19 15 31 38 24V65h-21V44h50v47c-43 30-99 11-99-38 0-49 55-68 97-38"/></g></svg></h1>
-<div class="subtitle"><strong>刘胤峰</strong><span>全栈开发 &nbsp; / &nbsp; JAVA 后端</span></div>
-<button class="primary cut" data-go="projects"><i data-i="grid"></i>进入项目<kbd>P</kbd><i data-i="arrow"></i><i data-i="arrow"></i></button>
+<div class="subtitle"><strong>刘胤峰</strong><span>全栈开发 &nbsp; / &nbsp; Java 后端</span></div>
+<p class="education">上海建桥学院 <span>·</span> 计算机科学与技术 <span>·</span> 2028 届</p>
+<div class="hero-links">
+ <a class="primary cut" href="#projects" aria-keyshortcuts="p"><i data-i="grid"></i>浏览项目<kbd>P</kbd><i data-i="arrow"></i><i data-i="arrow"></i></a>
+ <a class="repo" href="https://github.com/l2916838826-netizen/yinfeng-projects" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看项目合集（新标签页）">GitHub <i data-i="out"></i></a>
+</div>
 </div>
 <div class="points">
 <a href="#projects" class="point selected"><i data-i="folder"></i><div><small>PROJECTS &nbsp; 01</small>项目档案</div><em></em></a>
@@ -70,14 +80,22 @@
   <div class="browse"><button title="上一张截图"><i data-i="arrow"></i></button><button title="下一张截图"><i data-i="arrow"></i></button></div>
  </div>
 </div>
-<article><div class="micro"><b class="hatch"></b><span id="medium"></span> / <span id="pnum"></span></div><h3></h3>
-<div class="switch"><button title="上个项目"><i data-i="arrow"></i></button><div><small></small><h4></h4></div><button title="下个项目"><i data-i="arrow"></i></button></div>
+<article><div class="project-heading"><div class="micro"><b class="hatch"></b><span id="medium"></span> / <span id="pnum"></span></div><h3></h3></div>
+<div class="switch"><button title="上个项目"><i data-i="arrow"></i></button><div aria-live="polite" aria-atomic="true"><small></small><h4></h4></div><button title="下个项目"><i data-i="arrow"></i></button></div>
 <p></p><div id="tags"></div>
 <div class="actions"><button id="cloud"><i data-i="dots"></i>点云</button><button id="wire"><i data-i="cube"></i>线稿</button><button id="split"><i data-i="layers"></i>分解</button><button id="restore"><i data-i="reset"></i>复位</button></div>
 <div id="frames" hidden></div>
-<div class="project-links"><button id="showShots" aria-controls="gallery" aria-pressed="false"></button><button class="detail cut">项目详情 ↗</button></div>
-<div id="tabs" aria-label="选择项目"></div>
-<a class="all-projects" href="https://github.com/l2916838826-netizen/yinfeng-projects/blob/main/README.md#%E9%A1%B9%E7%9B%AE%E4%B8%80%E8%A7%88" target="_blank" rel="noopener noreferrer" aria-label="查看全部 8 个项目（GitHub，新标签页打开）">查看全部 8 个项目（GitHub）<span aria-hidden="true"> ↗</span></a></article>
+<div class="project-links">
+ <button id="showShots" aria-controls="gallery" aria-pressed="false"></button>
+ <button class="detail cut" aria-haspopup="dialog">项目详情 <i data-i="arrow"></i></button>
+ <a id="sourceLink" target="_blank" rel="noopener noreferrer"><i data-i="source"></i> 源码 <i data-i="out"></i></a>
+</div>
+<div id="tabs" role="group" aria-label="选择项目"></div>
+<div class="archive-links">
+ <a class="all-projects" href="https://github.com/l2916838826-netizen/yinfeng-projects/blob/main/README.md#%E9%A1%B9%E7%9B%AE%E4%B8%80%E8%A7%88" target="_blank" rel="noopener noreferrer">全部项目 · GitHub <i data-i="out"></i></a>
+ <button id="share" aria-live="polite"><i data-i="link"></i><span>复制链接</span></button>
+</div>
+</article>
 </section>
 <section id="skills" hidden><div class="sectionTitle"><small><b class="hatch"></b>02 / SKILLS</small><h2>技术栈</h2></div>
 <div class="skillsBody"><div class="dial"><div class="scope"></div><svg viewBox="-150 -150 300 300"></svg><b>JAVA<br>PYTHON</b></div><div id="stack"></div></div></section>
@@ -87,11 +105,11 @@
 <div class="front"><div><img alt="" src="assets/mark.svg">PERSONAL<br>ARCHIVE <span>LY / 01</span></div><div class="photo"><span>LY / 01</span></div><strong>刘胤峰</strong><small>FULL-STACK DEVELOPER</small><div class="barcode"></div></div>
 <div class="back"><b>个人档案</b><small>LIU YINFENG / 2028</small><p>上海建桥学院<br>计算机科学与技术 · 本科</p><p>校级二等奖学金<br>蓝桥杯省赛三等奖</p><p>全栈开发 / Java 后端</p><div class="barcode"></div></div>
 </div></div>
-<div class="resumeTools"><button id="flip"><i data-i="rotate"></i>翻到背面</button><button id="read">查看说明 ↗</button></div>
-<div class="mail"><span>公开源码版已移除个人简历附件与联系方式</span></div></section>
+<div class="resumeTools"><button id="flip"><i data-i="rotate"></i>翻到背面</button><button id="read" aria-haspopup="dialog">在线简历 ↗</button></div>
+<div class="mail"><a href="https://github.com/l2916838826-netizen" target="_blank" rel="noopener noreferrer">GitHub · l2916838826-netizen ↗</a></div></section>
 <div class="subnav" hidden><a href="#home" title="首页"><i data-i="cube"></i></a><a href="#projects" title="项目档案"><i data-i="folder"></i></a><a href="#skills" title="技术栈"><i data-i="star"></i></a><a href="#resume" title="个人简历"><i data-i="id"></i></a></div>
 <a class="close" href="#home" title="返回首页" hidden>×</a>
-<dialog><button class="close" title="关闭">×</button><div id="content"></div></dialog>
+<dialog aria-labelledby="dialog-title"><button class="close" title="关闭">×</button><div id="content"></div></dialog>
 <dialog id="lightbox" aria-label="浏览运行截图">
  <div class="lb-head"><b class="hatch"></b><strong></strong><button class="dismiss" title="关闭大图">×</button></div>
  <div class="lb-scroll"><img alt="" draggable="false"></div>

@@ -1,6 +1,6 @@
 /* Orthographic models, authored in local coordinates. */
 const makeViewer = (()=>{
-const T=THREE, tau=Math.PI*2, {sin,cos}=Math
+const T=window.THREE, tau=Math.PI*2, {sin,cos}=Math
 const white=0xf6f5ef,gray=0xb1b4b6,steel=0x666e78,black=0x292f38,ink=0x131820,yellow=0xffdc00
 let parts,L,seed
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -538,7 +538,101 @@ function calculator(){
  // Tilt the calculator back so the keys face the camera.
  for(const p of parts)p.g.rotateX(-.33)
 }
+// The handle, cast shell, weight badge and rubber foot separate on inspection.
+function kettlebell(){
+ L=-1
+ cyl(0,-2.66,0,1.78,.30,ink,64)
+ cyl(0,-2.49,0,1.84,.12,steel,64)
+ for(let i=0;i<44;i++){
+  const a=tau*i/44
+  box(1.78*sin(a),-2.66,1.78*cos(a),.09,.18,.032,black,a)
+ }
+ L=0
+ const profile=[[0,-2.46],[1.77,-2.46],[1.99,-2.24],[2.22,-1.73],[2.31,-1.10],
+  [2.30,-.67],[2.18,-.16],[1.95,.29],[1.54,.73],[1.1,.99],[.67,1.08],[0,1.08]]
+ put(new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),64),0,0,0,yellow)
+ for(const side of [-1,1]){
+  cyl(side*1.63,.45,0,.58,.72,black,32)
+  cyl(side*1.63,.79,0,.54,.09,steel,32)
+ }
+ L=1
+ const curve=new T.CatmullRomCurve3([[-1.63,.66],[-1.75,1.67],[-1.68,2.35],[-1.29,2.69],
+  [-.72,2.76],[.72,2.76],[1.29,2.69],[1.68,2.35],[1.75,1.67],[1.63,.66]]
+  .map(([x,y])=>new T.Vector3(x,y,0)))
+ put(new T.TubeGeometry(curve,54,.37,24),0,0,0,ink)
+ for(const side of [-1,1]){
+  cyl(side*1.63,.97,0,.448,.35,black,32)
+  cyl(side*1.63,1.09,0,.46,.085,yellow,32)
+ }
+ for(let k=-10;k<=10;k++)ring(k*.105,2.77,0,.377,.028,Math.abs(k)===10?yellow:black,Math.PI/2)
+ L=2
+ cyl(0,-.77,2.06,1.28,.44,ink,56,Math.PI/2)
+ cyl(0,-.77,2.29,1.15,.052,black,56,Math.PI/2)
+ ring(0,-.77,2.33,1.12,.032,steel)
+ // Raised seven-segment 24 marking.
+ for(const [x,segments] of [[-.38,'abdeg'],[.38,'bcfg']]){
+  for(const [i,k] of ['a','g','d'].entries()){
+   if(segments.includes(k))box(x,-.68+(i-1)*-.53,2.35,.59,.14,.08,white)
+  }
+  for(const [k,dx,dy] of [['f',-1,1],['b',1,1],['e',-1,-1],['c',1,-1]]){
+   if(segments.includes(k))box(x+dx*.226,-.68+dy*.265,2.35,.14,.45,.08,white)
+  }
+ }
+ for(let i=-2;i<=2;i++)box(i*.15,-1.57,2.35,.082,.165,.062,yellow,0,-.38)
+ for(const p of parts)p.g.rotateY(.2)
+}
+function notebook(){
+ // Shell, keyboard and display use independent layers.
+ L=-1
+ box(0,-1.83,0,6.96,.17,4.42,steel)
+ box(0,-1.73,0,7,.06,4.45,yellow)
+ for(const s of [-1,1]){
+  for(const z of [-1.82,1.82])cyl(3.08*s,-1.96,z,.18,.09,ink)
+  for(let j=0;j<9;j++)box(s*3.487,-1.84,-1.76+j*.105,.02,.10,.058,ink)
+ }
+ L=0
+ box(0,-1.61,0,7,.19,4.45,gray)
+ box(0,-1.52,-.49,5.95,.08,2.47,ink)
+ for(let j=0;j<5;j++)for(let i=0;i<13;i++){
+  const space=j===4&&i===6
+  if(j===4&&!space&&Math.abs(i-6)<3)continue
+  const x=(i-6)*.45,z=-1.41+j*.45
+  box(x,-1.45,z,space?2.18:.385,.11,.375,(i===0&&!j)||(j===3&&i===12)?yellow:black)
+  if(!space)box(x-.07,-1.388,z-.08,.108,.014,.035,white)
+ }
+ box(0,-1.50,1.42,2.26,.05,1.22,steel)
+ box(0,-1.47,1.42,2.18,.035,1.14,gray)
+ box(0,-1.62,2.23,1.52,.08,.018,black)
+ for(const s of [-1,1]){
+  for(let j=0;j<19;j++)box(s*3.23,-1.5,-1.49+j*.11,.24,.03,.04,steel)
+  put(new T.CylinderGeometry(.17,.17,1.05,24),s*2.47,-1.38,-1.97,black,0,Math.PI/2)
+ }
+ L=1
+ plate(0,.77,-1.98,7,4.22,.19,ink,.18)
+ plate(0,.77,-2.095,6.98,4.2,.045,steel,.18)
+ plate(0,.77,-1.84,6.56,3.71,.04,white)
+ glassCap(0,2.73,-1.84,.065,.035,steel)
+ // A miniature of the portfolio's skyline and LY monogram.
+ box(0,2.31,-1.79,6.55,.32,.05,black)
+ for(let i=0;i<3;i++)glassCap(-3+i*.24,2.31,-1.75,.066,.04,i?gray:yellow)
+ cyl(1.39,.77,-1.78,1.25,.075,yellow,64,Math.PI/2)
+ for(const [x,h] of [[.1,.78],[.7,1.24],[1.33,2.05],[1.93,1.6],[2.52,.92]]){
+  box(x,h/2-.76,-1.65,.53,h,.15,black)
+  box(x,h-.74,-1.65,.56,.09,.19,steel)
+  for(let i=0;i<h*4-1;i++)box(x,h-.97-i*.25,-1.56,.34,.088,.05,i%3?gray:yellow)
+ }
+ box(1.33,1.52,-1.65,.045,.52,.05,ink)
+ box(-2.78,.97,-1.71,.28,1.32,.12,ink)
+ box(-2.35,.45,-1.71,1.08,.28,.12,ink)
+ for(const side of [-1,1])box(-1.37+side*.23,1.27,-1.71,.30,.95,.12,ink,0,side*-.56)
+ box(-1.37,.64,-1.71,.29,.67,.12,ink)
+ box(-2.11,-.15,-1.71,1.6,.36,.10,yellow)
+ for(let k=0;k<3;k++)box(-2.65+k*.18,-.15,-1.64,.085,.18,.05,ink,0,-.34)
+ for(const p of parts)if(p.l===1)p.g.translate(0,1.34,1.98).rotateX(-.19).translate(0,-1.34,-1.98)
+}
 function project(n){
+ if(n===6)return kettlebell()
+ if(n===7)return notebook()
  if(n===4)return monitor()
  if(n===5)return calculator()
  if(n===0){
@@ -945,12 +1039,22 @@ return function(el,isProject=false){
  if(isProject)Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8})
  sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.022;sun.shadow.bias=-.00023
  scene.add(sun)
- const frameH=[8.85,8.12,8.25,7.48,9.65,9.8],frameW=[11.45,9.55,10.55,9.4,9.6,9.84]
+ const frameH=[8.85,8.12,8.25,7.48,9.65,9.8,8.6,8.95],frameW=[11.45,9.55,10.55,9.4,9.6,9.84,8,10]
  let groups=[],index=0,dirty=true,height,spread=0,drag,last=0,t=0
+ let enabled=true,pending=false
+ function schedule(){
+  if(pending||!enabled||!groups.length||document.hidden)return
+  pending=true
+  requestAnimationFrame(draw)
+ }
+ function redraw(){dirty=true;schedule()}
+ document.addEventListener('visibilitychange',schedule)
  let velocity=0,zoom=1,lastAngle=-1
  const pxRatio=renderer.getPixelRatio()
  
- const state={yaw:0,pitch:isProject?.38:.34,auto:false,night:false,cloud:false,motion:true,wire:false,split:false,terrain:false,zoom:1,enabled:true,
+ const state={yaw:0,pitch:isProject?.38:.34,auto:false,night:false,cloud:false,motion:true,wire:false,split:false,terrain:false,zoom:1,
+  set enabled(value){enabled=value;if(enabled)redraw()},
+  get enabled(){return enabled},
   build(n){
    index=n;velocity=0;t=0
    for(let g of groups){
@@ -995,15 +1099,16 @@ return function(el,isProject=false){
     lines.material.opacity=dark?(l<=0?.56:.86):night?.33:isProject?.11:l<=0?.14:.22
     if(recompile){mesh.material.needsUpdate=true;lines.material.needsUpdate=true}
    }
-   dirty=true
+   redraw()
   },
-  reset(){velocity=0;state.yaw=0;state.pitch=isProject?.38:.34;state.zoom=1;state.auto=false;dirty=true},
-  invalidate(){velocity=0;dirty=true}
+  reset(){velocity=0;state.yaw=0;state.pitch=isProject?.38:.34;state.zoom=1;state.auto=false;redraw()},
+  invalidate(){velocity=0;redraw()}
  }
  function draw(time){
-  requestAnimationFrame(draw)
+  pending=false
+  if(!enabled||document.hidden)return
   const dt=Math.min(.065,(time-last)*.001)
-  if(!state.enabled||document.hidden||dt<((drag||Math.abs(velocity)>.35) ? .014 : .028))return
+  if(dt<((drag||Math.abs(velocity)>.35) ? .014 : .028))return schedule()
   last=time
   const train=!isProject&&index!==2&&state.motion&&!state.terrain&&!state.split
   if(!drag&&state.motion&&!state.auto&&Math.abs(velocity)>.35){
@@ -1018,13 +1123,16 @@ return function(el,isProject=false){
   if(Math.abs(spread-target)>.0005){spread=state.motion?spread+(target-spread)*.12:target;dirty=true;renderer.shadowMap.needsUpdate=true}
   if(!dirty)return
   dirty=false
+  // Return to idle once the scene and all interpolated controls have settled.
+  if(train||state.auto||(!drag&&state.motion&&Math.abs(velocity)>.35)||
+    Math.abs(zoom-state.zoom)>.0001||Math.abs(spread-target)>.0005)schedule()
   let ratio=el.clientWidth/(el.clientHeight||1)
   if(!ratio)return
   height=(isProject?Math.max(frameH[index],frameW[index]/ratio):Math.max(14.6,18.8/ratio))*(1+spread*(index===2&&!isProject?.64:.36))*(state.terrain?1.28:1)/zoom
   camera.top=height/2;camera.bottom=-height/2;camera.left=-height*ratio/2;camera.right=-camera.left
   camera.updateProjectionMatrix()
   let a=(isProject?.59:.45)+state.yaw*tau/360, b=state.pitch+(state.terrain?.29:0)
-  let cy=isProject?[.04,.20,0,.32,.24,.18][index]+(index===3?.65*spread:0):state.terrain?-.35:3.08+spread*(index===2?1.9:0)
+  let cy=isProject?[.04,.20,0,.32,.24,.18,.05,.6][index]+(index===3?.65*spread:0):state.terrain?-.35:3.08+spread*(index===2?1.9:0)
   camera.position.set(40*sin(a)*cos(b),cy+40*sin(b),40*cos(a)*cos(b))
   camera.lookAt(0,cy,0)
   for(let {obj,l} of groups){
@@ -1040,6 +1148,11 @@ return function(el,isProject=false){
     obj.position.y=l===1?.78*spread:l===2?-.24*spread:l*.45*spread
     obj.position.z=l<0?-1.75*spread:l>0?1.66*spread:0
    }
+   if(isProject&&index===6){
+    obj.position.y=l===2?0:l*spread*1.26
+    obj.position.z=l===2?spread*2.1:0
+   }
+   if(isProject&&index===7)obj.position.y=l*spread*1.23
    if(!isProject&&index===1&&l>=4){
     let d=l%2?1:-1
     let x=((t*1.6+(l-4)*6+2)%24-12)*d
@@ -1055,7 +1168,8 @@ return function(el,isProject=false){
    }
   }
   renderer.render(scene,camera)
-  if(isProject)annotate()
+  if(isProject&&state.split)annotate()
+  else if(isProject)for(const pin of pins)pin.hidden=true
   const angle=Math.round((state.yaw%360+360)%360)
   if(!isProject && (lastAngle!==angle||Number(document.querySelector("#angle").value)!==angle)){lastAngle=angle;state.onAngle?.(angle)}
  }
@@ -1066,7 +1180,9 @@ return function(el,isProject=false){
   [[-2,-1.9,1.41,.72,'配重片'],[0,0,0,0,'握杆'],[5,3.72,.22,.15,'锁环']],
   [[0,-1,-1,1.78,'教材'],[2,.62,.26,2.22,'书签'],[3,1.5,1.78,1.2,'学位帽']],
    [[-1,-1.55,-2.2,1.12,'底座'],[1,.49,.35,2.48,'镜头'],[2,1.42,2.96,.23,'兔耳外壳']],
-   [[-1,2.1,-.72,-.3,'后盖'],[1,-1.28,2.16,-.02,'显示屏'],[2,1.51,-1.39,1.31,'键盘']]
+   [[-1,2.1,-.72,-.3,'后盖'],[1,-1.28,2.16,-.02,'显示屏'],[2,1.51,-1.39,1.31,'键盘']],
+   [[-1,-.73,-2.65,1.57,'防滑底座'],[1,1,2.75,.15,'握把'],[2,.51,-.76,2.24,'重量标牌']],
+   [[-1,2.72,-1.8,2.19,'底壳'],[0,-2,-1.41,0,'键盘'],[1,1.1,1.2,-2.15,'屏幕']]
  ]
  let pins=[]
  if(isProject)for(let i=0;i<3;i++){
@@ -1090,10 +1206,15 @@ return function(el,isProject=false){
    pin.classList.toggle('down',py>52)
   })
  }
- new ResizeObserver(()=>{renderer.setSize(el.clientWidth,el.clientHeight);dirty=true}).observe(el)
+ new ResizeObserver(()=>{
+  if(!el.clientWidth||!el.clientHeight)return
+  renderer.setSize(el.clientWidth,el.clientHeight)
+  redraw()
+ }).observe(el)
  const fingers=new Map()
  function scale(v){
   state.zoom=T.MathUtils.clamp(v,.7,1.45)
+  redraw()
   if(!isProject)document.querySelector('#zoom').value=Math.round(state.zoom*100)
  }
  canvas.onwheel=e=>{
@@ -1119,16 +1240,16 @@ return function(el,isProject=false){
   const speed=delta*1000/Math.max(e.timeStamp-old.timeStamp,10)
   velocity=T.MathUtils.clamp(velocity*.4+speed*.6,-215,215)
   state.pitch=T.MathUtils.clamp(state.pitch+(e.clientY-old.clientY)*.006,-.02,1.25)
-  drag=e;dirty=true
+  drag=e;redraw()
  }
  canvas.onlostpointercapture=e=>{
   if(!drag||e.timeStamp-drag.timeStamp>80||state.auto||!state.motion)velocity=0
   fingers.delete(e.pointerId);drag=fingers.values().next().value
+  redraw()
  }
  canvas.ondblclick=()=>{
-  state.pitch=isProject?.38:.34;state.yaw=0;velocity=0;scale(1);dirty=true
+  state.pitch=isProject?.38:.34;state.yaw=0;velocity=0;scale(1)
  }
- requestAnimationFrame(draw)
  return state
 }
 })()

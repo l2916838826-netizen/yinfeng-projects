@@ -111,7 +111,7 @@ dialog::backdrop{background:#0e121ade}dialog h2{font-size:1.9em}dialog h4{margin
 .resumeTools,.mail{position:absolute;bottom:11%;width:100%;justify-content:center}.resumeTools>*:hover{background:white}.mail{text-align:center;bottom:4%}.mail button{margin-left:1em;border-bottom:1px solid}
 @media(max-width:1100px){:root{--pad:4vw}.hint{display:none}.modes button{padding:0 .7em}article{padding-right:3vw}#angle{margin:0 .4vw}}
 @media(max-width:850px) and (orientation:landscape){#angle,.profile{display:none}footer{justify-content:space-between}.modes button{padding:0 .55em}.sceneInfo>b{font-size:2.4em}header{top:2.5%}.point{font-size:.76em}article{padding-top:10vh;overflow:auto;justify-content:flex-start;padding-bottom:1em}.actions button{padding:0 .3em}#stack{overflow:auto;max-height:70vh}.resumeTools{bottom:8%}.mail{bottom:1%}}
-@media(orientation:portrait),(max-width:670px){
+@media(orientation:portrait),(max-width:500px){
  :root{--pad:5vw;--ui:clamp(11px,2.75vw,15px)}
  header{top:2.8%}time,#fullbtn,.profile,.hint,.brand small{display:none}
  #nav{left:44%;gap:.35em;padding:0 .55em}.tools{gap:.25em}
@@ -156,12 +156,12 @@ nav a i{font-size:1.6em}nav a:first-child,nav a:last-child{transform:translateY(
 #home[data-mode="2"] .sun{opacity:0}
 #home[data-mode="2"] .primary{background:var(--paper)}
 #home[data-mode="2"] .primary:hover{color:var(--ink);background:var(--y)}
-@media(orientation:landscape) and (min-width:671px){
+@media(orientation:landscape) and (min-width:501px){
  #world{mask-image:linear-gradient(90deg,transparent,#000 23%),linear-gradient(0deg,transparent 9%,#000 24%),radial-gradient(ellipse 32% 26% at 0% 40%,transparent 60%,black);mask-composite:intersect}
  article{overflow-y:auto;justify-content:safe center;padding-bottom:2vh}
  article>*{flex-shrink:0}
 }
-@media(orientation:portrait),(max-width:670px){
+@media(orientation:portrait),(max-width:500px){
  .ghost{top:49%;font-size:28vw;opacity:.9}
  .lanyard{width:2.8em;bottom:67%;height:53%;transform:rotate(14deg)}
  .lanyard:after{transform:rotate(-28deg)}
