@@ -1,0 +1,42 @@
+name: Publish YINFENG portfolio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/yinfeng-portfolio/**'
+      - '.github/workflows/portfolio-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage only the public portfolio
+        working-directory: projects/yinfeng-portfolio
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css effects.css app.js projects.js model.js _site/
+          cp assets/*.{svg,webp,png} assets/three.js assets/THREE-LICENSE.txt _site/assets/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: projects/yinfeng-portfolio/_site
+      - id: publish
+        uses: actions/deploy-pages@v4

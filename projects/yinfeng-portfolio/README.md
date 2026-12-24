@@ -1,5 +1,7 @@
 # YINFENG · 刘胤峰的开发作品集
 
+[在线访问作品集](https://l2916838826-netizen.github.io/yinfeng-projects/) · [浏览项目档案](https://l2916838826-netizen.github.io/yinfeng-projects/#projects)
+
 这个静态网站收录了 [项目合集](../../README.md) 中的 8 个项目。每个项目都有独立的三维模型、运行截图、实现说明和 GitHub 源码入口。
 
 ![云端观测站与作品集首页](assets/site-home.png)
