@@ -1,0 +1,54 @@
+server:
+  shutdown: graceful
+  address: ${MALL_BIND:127.0.0.1}
+  port: ${MALL_PORT:8090}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: QINGHE_SESSION
+        http-only: true
+        same-site: strict
+        secure: ${MALL_SECURE_COOKIE:false}
+spring:
+  application:
+    name: qinghe-mall
+  datasource:
+    url: jdbc:h2:file:./data/qinghe;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;LOCK_TIMEOUT=10000
+    username: sa
+    password: ${MALL_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 14
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  data:
+    redis:
+      host: ${MALL_REDIS_HOST:127.0.0.1}
+      port: ${MALL_REDIS_PORT:6379}
+      password: ${MALL_REDIS_PASSWORD:}
+      connect-timeout: 1s
+      timeout: 1s
+      repositories:
+        enabled: false
+  servlet:
+    multipart:
+      max-file-size: 4MB
+      max-request-size: 5MB
+  jackson:
+    time-zone: Asia/Shanghai
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    arg-name-based-constructor-auto-mapping: true
+    use-actual-param-name: true
+mall:
+  demo: ${MALL_DEMO:true}
+  admin-password: ${MALL_ADMIN_PASSWORD:}
+  redis: ${MALL_REDIS:false}
+  uploads: ${MALL_UPLOADS:./data/uploads}
+  payment-minutes: 15
+  free-shipping: 5900
+  shipping-fee: 600

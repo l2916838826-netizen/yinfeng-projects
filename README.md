@@ -1,6 +1,6 @@
 # 项目作品集 / Yinfeng Projects
 
-这里完整收录八个可独立运行或构建的项目源码，作为一个公开的学习与作品展示合集。仓库只包含源码、必要的公开素材、测试和运行说明；不会提交本机数据库、依赖目录、可执行文件、个人文档或浏览器配置。
+这里收录九个可独立运行或构建的项目，供学习与作品展示。仓库包含源码、必要的公开素材、测试和运行说明。本机数据库、依赖缓存、个人文档和浏览器配置均已排除。
 
 首次运行请查看 [依赖说明](DEPENDENCIES.md)，按项目选择运行环境和安装命令。
 
@@ -16,6 +16,7 @@
 | [JavaEE 学生选课系统](projects/javaee-course-selection/README.md) | 学生、教师、管理员三端选课与成绩管理 | Java、Servlet、JSP、JDBC、SQL Server |
 | [健身房会员管理系统](projects/gym-management/README.md) | 会员、教练、课程、预约、订单和经营报表管理 | Python、SQLite、原生 Web |
 | [YINFENG 个人作品集](projects/yinfeng-portfolio/README.md) | 带三维场景、项目档案和交互展示的个人网站 | HTML、CSS、JavaScript、Three.js |
+| [青禾市集 · 生鲜电商平台](projects/qinghe-mall/README.md) | 顾客选购、购物车结算、库存预占、商家接单、实时提醒与经营报表 | Java、Spring Boot、MyBatis、Vue 3、H2 / MySQL |
 
 ## 快速入口
 
@@ -27,9 +28,11 @@
 - 选课系统：按项目 README 初始化 SQL Server、设置数据库环境变量并构建 WAR。
 - 健身房系统：进入 `projects/gym-management`，运行 `python server.py`。
 - 个人作品集：直接用浏览器打开 `projects/yinfeng-portfolio/index.html`。
+- [青禾市集](projects/qinghe-mall/DEPENDENCIES.md)在 `projects/qinghe-mall` 目录执行 `.\build.cmd` 后运行 `.\start.cmd`。默认使用本地 H2 数据库，浏览器可同时打开[顾客商城](http://127.0.0.1:8090/)和[商家后台](http://127.0.0.1:8090/#/admin)。
 
 ## 公开版本的数据与隐私处理
 
+- 青禾市集使用示例商品和虚构地址，支付、退款与配送均为本机模拟。只收录源码、依赖清单、静态素材与示例截图，运行产生的账号数据、上传文件和订单均保留在本机。
 - JavaEE 选课系统的数据库地址、用户名和密码不再写入仓库；应用从 `COURSE_DB_USER`、`COURSE_DB_PASSWORD` 等环境变量读取凭据。初始化脚本只创建明确标注为虚构的演示账号，不再修改 SQL Server 管理员账号。
 - 所有 SQLite 数据库文件均已排除，并在首次启动时由代码创建。公开的种子脚本只保留明确虚构的演示记录，不使用真实姓名、学号、手机号、成绩或客户资料。伴我童行和力练的本机档案不会进入仓库。
 - 伴我童行只分发项目自带的 MediaPipe 运行库、模型及许可说明；界面图片由项目说明记录为虚构生成素材，不包含真实家庭影像。随附截图仅展示虚构宝宝“小满”和明确标注的模拟状态。

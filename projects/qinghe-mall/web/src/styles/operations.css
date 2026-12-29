@@ -1,0 +1,565 @@
+.admin-bar,
+.task-panel,
+.jobs,
+.jobs button,
+.rank,
+.short-stock a,
+.dash-grid .line,
+.metrics .line {
+  display: flex;
+  align-items: center;
+}
+.admin-bar {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.admin-bar select,
+.trend select {
+  width: auto;
+  min-height: 37px;
+  padding: 7px 30px 7px 12px;
+  background-color: #fff;
+  font-size: 13px;
+  border-radius: 9px;
+}
+.admin-bar button.reload {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.task-panel {
+  border: 0;
+  gap: 24px;
+  margin-bottom: 26px;
+  padding: 20px 24px;
+  background: #123f30;
+  color: white;
+}
+.task-panel h3 {
+  color: white;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.jobs {
+  flex: 1;
+  flex-wrap: wrap;
+}
+.jobs button {
+  flex: 1;
+  justify-content: center;
+  gap: 15px;
+  color: #ceeddd;
+  white-space: nowrap;
+  padding: 4px 20px;
+  border-left: 1px solid #ffffff25;
+}
+.jobs button b {
+  font-size: 23px;
+  color: #fff;
+}
+.jobs button:last-child b {
+  color: #ffcc73;
+}
+.jobs button:hover {
+  color: #fff;
+}
+.jobs svg {
+  opacity: 0.6;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.metric {
+  padding: 19px 21px 17px;
+}
+.metric .line {
+  color: #64736b;
+  gap: 5px;
+}
+.metric .lucide {
+  color: var(--green);
+}
+.metric strong {
+  display: block;
+  letter-spacing: -0.04em;
+  font-size: clamp(25px, 2.1vw, 36px);
+  line-height: 1.45;
+  margin-top: 10px;
+}
+.metric small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 18px;
+  margin: 18px 0;
+}
+.dash-grid h3,
+.low-stock h3 {
+  font-size: 17px;
+}
+.rankings .line,
+.trend .line {
+  height: 38px;
+}
+.chart-area {
+  display: flex;
+  font-size: 12px;
+  color: var(--muted);
+  height: 184px;
+  margin: 32px 16px 40px 0;
+  gap: 13px;
+}
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: -9px 0;
+}
+.plot {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  cursor: crosshair;
+}
+.plot svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.gridline {
+  position: absolute;
+  width: 100%;
+  border-bottom: 1px dashed var(--line);
+  left: 0;
+}
+.chart-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid #178355;
+  background: white;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.tick,
+.tip {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.tick {
+  top: calc(100% + 9px);
+}
+.tip {
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 5px 10px;
+  color: #fff;
+  background: #234234;
+  border-radius: 6px;
+}
+.chart-note {
+  font-size: 12px;
+}
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 250px;
+  text-align: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.chart-empty svg:first-child {
+  color: #6e987c;
+}
+.rank-list {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.rank {
+  gap: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank:last-child {
+  border-bottom: 0;
+}
+.rank > span {
+  width: 15px;
+  font-weight: 650;
+}
+.rank img,
+.short-stock img {
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.rank small,
+.short-stock small,
+.data-table small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.low-stock .line {
+  margin-bottom: 12px;
+}
+.low-stock h3 small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 7px;
+  font-weight: 400;
+}
+.short-stock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.short-stock a {
+  gap: 13px;
+  background: #f8faf7;
+  padding: 12px;
+  border-radius: 12px;
+}
+.short-stock a:hover {
+  background: #eef6ef;
+}
+.short-stock small {
+  color: #b65723;
+}
+.short-stock a svg {
+  color: #87948c;
+}
+.toolbar {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar .filter-search {
+  width: 225px;
+}
+.toolbar .filter-search svg {
+  color: var(--muted);
+}
+.inventory-bar .btn {
+  min-height: 39px;
+  padding: 8px 15px;
+}
+.inventory-bar .toolbar .tab-strip {
+  border-bottom: 0;
+  margin: 0 14px 0 0;
+}
+.table-panel {
+  overflow: hidden;
+}
+.table-panel .pager {
+  margin: 0;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+}
+.table-scroll {
+  overflow: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.data-table th {
+  font-weight: 550;
+  background: #f9fbf9;
+  padding: 15px 19px;
+  color: #617066;
+  font-size: 13px;
+}
+.data-table td {
+  padding: 14px 19px;
+  border-top: 1px solid var(--line);
+}
+.data-table tr:hover td {
+  background: #fafcfa;
+}
+.data-table td img {
+  height: 46px;
+  width: 46px;
+  object-fit: cover;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.data-table .table-name {
+  min-width: 132px;
+  max-width: 270px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.data-table .link {
+  font-size: 13px;
+}
+.data-table td .line {
+  gap: 14px;
+}
+.data-table th:last-child,
+.data-table td:last-child {
+  position: sticky;
+  right: 0;
+  background: #f9fbf9;
+}
+.data-table td:last-child {
+  background: white;
+}
+.data-table tbody tr:hover td:last-child {
+  background: #fafcfa;
+}
+.inventory-modal.modal {
+  width: min(625px, 100%);
+}
+.photo-picker .line {
+  gap: 14px;
+}
+.photo-picker label.btn {
+  cursor: pointer;
+}
+.photo-picker small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 12px;
+}
+.upload-preview {
+  width: 78px;
+  height: 78px;
+  background: var(--mist);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border: 1px dashed #cedece;
+  border-radius: 12px;
+}
+.gallery {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  overflow: auto;
+  max-height: 215px;
+}
+.gallery button {
+  border-radius: 9px;
+  overflow: hidden;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.gallery button:hover {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.option-row {
+  gap: 24px;
+  font-size: 14px;
+}
+@media (max-width: 1230px) {
+  .admin-bar .toolbar {
+    gap: 9px;
+  }
+  .toolbar .filter-search {
+    width: 200px;
+  }
+  .jobs button {
+    gap: 11px;
+    padding-inline: 13px;
+  }
+  .metrics {
+    gap: 12px;
+  }
+  .metric {
+    padding: 16px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .admin-content .pad {
+    padding: 18px;
+  }
+  .inventory-bar {
+    gap: 10px;
+  }
+  .inventory-bar .toolbar {
+    flex: auto;
+  }
+  .short-stock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .task-panel {
+    padding: 18px;
+    gap: 18px;
+  }
+  .dash-grid {
+    gap: 12px;
+  }
+  .data-table th,
+  .data-table td {
+    padding-inline: 13px;
+  }
+  .admin-bar select {
+    padding-right: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .task-panel {
+    display: block;
+  }
+  .jobs button:first-child {
+    border-left: none;
+  }
+  .jobs button {
+    margin-top: 9px;
+    gap: 8px;
+  }
+  .jobs button span {
+    font-size: 13px;
+  }
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+  .chart-empty {
+    min-height: 140px;
+  }
+  .inventory-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .inventory-bar .toolbar {
+    grid-area: 2/1/3/3;
+  }
+  .inventory-bar > .line:last-child {
+    grid-area: 1/2;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 620px) {
+  .metrics,
+  .jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .jobs button {
+    padding: 5px 0;
+    margin: 0;
+    justify-content: space-between;
+    border: none;
+    border-bottom: 1px solid #ffffff22;
+  }
+  .jobs button b {
+    font-size: 20px;
+    margin-left: auto;
+  }
+  .task-panel h3 {
+    margin-bottom: 11px;
+  }
+  .admin-bar {
+    gap: 12px;
+  }
+  .admin-bar .line {
+    gap: 7px;
+  }
+  .admin-bar h3 {
+    font-size: 16px;
+  }
+  .admin-bar select {
+    font-size: 13px;
+    padding: 6px 9px;
+    min-height: 34px;
+  }
+  .admin-bar .icon {
+    height: 32px;
+    width: 32px;
+  }
+  .admin-bar .btn {
+    padding: 7px 10px;
+  }
+  .metric {
+    min-height: 91px;
+    padding: 14px;
+  }
+  .metric .line {
+    font-size: 13px;
+  }
+  .metric .line svg {
+    width: 16px;
+  }
+  .metric strong {
+    font-size: 25px;
+    margin-top: 6px;
+  }
+  .metric small {
+    display: none;
+  }
+  .short-stock {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .toolbar .filter-search {
+    width: 100%;
+  }
+  .data-table th:last-child,
+  .data-table td:last-child {
+    position: static;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .photo-picker .line {
+    gap: 8px;
+  }
+  .photo-picker .btn {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .upload-preview {
+    height: 60px;
+    width: 60px;
+  }
+  .inventory-modal .form-pair {
+    gap: 10px;
+  }
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .admin-content .order-controls .link {
+    margin-right: auto;
+  }
+  .low-stock h3 small {
+    display: block;
+    margin: 4px 0;
+  }
+}
+@media (max-width: 370px) {
+  .admin-bar .btn {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .admin-bar .icon.reload {
+    display: none;
+  }
+}

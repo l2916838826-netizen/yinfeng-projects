@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: ${MALL_DB_URL:jdbc:mysql://127.0.0.1:3306/qinghe?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${MALL_DB_USER:qinghe}
+    password: ${MALL_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver

@@ -1,6 +1,6 @@
 # 项目依赖说明
 
-[仓库中的 8 个项目](README.md) 可以独立运行，只需准备所选项目的环境。以下命令以 Windows PowerShell 为例。
+[仓库中的 9 个项目](README.md) 可以独立运行，只需准备所选项目的环境。以下命令以 Windows PowerShell 为例。
 
 ## 直接打开或用 Python 标准库启动
 
@@ -61,6 +61,20 @@ mvn clean package
 | Microsoft SQL Server JDBC 驱动 | 11.2.0.jre17 | 仓库已包含 [WEB-INF/lib](projects/javaee-course-selection/course-selection-system/src/main/webapp/WEB-INF/lib/) 下的 JAR |
 
 部署前请按 [选课系统运行说明](projects/javaee-course-selection/README.md) 初始化演示库，并为 Tomcat 进程设置 `COURSE_DB_USER` 和 `COURSE_DB_PASSWORD`。如需更改默认的 `localhost:1433` 或库名 `CourseSelectionDB`，请设置 `COURSE_DB_URL`。**初始化脚本会重建五张业务表，请仅在演示库中执行。**
+
+## 青禾市集 · 生鲜电商平台
+
+[项目说明](projects/qinghe-mall/README.md) · [完整依赖与安装指南](projects/qinghe-mall/DEPENDENCIES.md) · [数据库配置与验收](projects/qinghe-mall/docs/开发与验收.md)
+
+源码构建需要 JDK 17+、Maven 3.9+、Node.js 22.13+ 和 pnpm 11.25.0。后端依赖由 [pom.xml](projects/qinghe-mall/pom.xml) 管理，具体版本可查看 [Maven 依赖树](projects/qinghe-mall/docs/maven-dependency-tree.txt)。前端依赖见 [package.json](projects/qinghe-mall/web/package.json) 与 [pnpm-lock.yaml](projects/qinghe-mall/web/pnpm-lock.yaml)。
+
+```powershell
+Set-Location projects/qinghe-mall
+.\build.cmd
+.\start.cmd
+```
+
+构建脚本先编译前端，再将网页和 Java 服务合并为一个可执行 JAR。默认使用内嵌 Tomcat 与 H2 文件数据库，无需单独安装数据库或应用服务器。MySQL 8 和 Redis 可按需启用。打开[顾客商城](http://127.0.0.1:8090/)与[商家后台](http://127.0.0.1:8090/#/admin)可演示完整订单流程，结束后运行 `.\stop.cmd`。
 
 ## 可选的测试和打包工具
 
