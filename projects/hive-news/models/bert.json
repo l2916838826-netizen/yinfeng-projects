@@ -1,0 +1,100 @@
+{
+  "kind": "teacher",
+  "labels": [
+    "财经",
+    "房产",
+    "股票",
+    "教育",
+    "科技",
+    "社会",
+    "时政",
+    "体育",
+    "游戏",
+    "娱乐"
+  ],
+  "max_tokens": 40,
+  "seed": 42,
+  "lr": 0.0001,
+  "batch": 128,
+  "epochs": 3,
+  "train_sha256": "e0d81438254d4a4686b76d8278eb860ed0e2dee6af43b28017856b0f0294ec87",
+  "best_epoch": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.651291,
+      "dev_macro_f1": 0.8936225837251713,
+      "dev_accuracy": 0.8937266390544499,
+      "elapsed_seconds": 514.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.307564,
+      "dev_macro_f1": 0.9101431384479923,
+      "dev_accuracy": 0.9102939690877866,
+      "elapsed_seconds": 1118.2
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.254073,
+      "dev_macro_f1": 0.9154879503777262,
+      "dev_accuracy": 0.9157490655621779,
+      "elapsed_seconds": 1893.0
+    }
+  ],
+  "distillation": null,
+  "removed_heads": {
+    "0": [
+      3
+    ],
+    "1": [
+      0
+    ],
+    "2": [
+      2
+    ],
+    "3": [
+      3
+    ]
+  },
+  "compression": {
+    "fp32": {
+      "bytes": 35154875,
+      "p50_ms": 3.3111,
+      "p95_ms": 4.7957,
+      "n": 9899,
+      "accuracy": 0.9157490655621779,
+      "macro_f1": 0.9154879503777262,
+      "temperature": 1.066492
+    },
+    "int8": {
+      "bytes": 9005585,
+      "p50_ms": 1.328,
+      "p95_ms": 1.9684,
+      "n": 9899,
+      "accuracy": 0.916355187392666,
+      "macro_f1": 0.9161527372219329,
+      "temperature": 1.067495
+    },
+    "prune": {
+      "bytes": 34103227,
+      "p50_ms": 3.3587,
+      "p95_ms": 5.0002,
+      "n": 9899,
+      "accuracy": 0.8467521971916355,
+      "macro_f1": 0.8481659902052098,
+      "temperature": 0.899363
+    },
+    "svd": {
+      "bytes": 33322403,
+      "p50_ms": 3.3069,
+      "p95_ms": 4.7896,
+      "n": 9899,
+      "accuracy": 0.8938276593595312,
+      "macro_f1": 0.8939069046234704,
+      "temperature": 0.985138
+    }
+  },
+  "temperature": 1.067495,
+  "dev_accuracy": 0.916355187392666
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "student",
+  "labels": [
+    "财经",
+    "房产",
+    "股票",
+    "教育",
+    "科技",
+    "社会",
+    "时政",
+    "体育",
+    "游戏",
+    "娱乐"
+  ],
+  "max_tokens": 40,
+  "seed": 42,
+  "lr": 0.0002,
+  "batch": 128,
+  "epochs": 3,
+  "train_sha256": "e0d81438254d4a4686b76d8278eb860ed0e2dee6af43b28017856b0f0294ec87",
+  "best_epoch": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.199813,
+      "dev_macro_f1": 0.8753237063733327,
+      "dev_accuracy": 0.8757450247499747,
+      "elapsed_seconds": 219.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.338906,
+      "dev_macro_f1": 0.8937338598300928,
+      "dev_accuracy": 0.8941307202747752,
+      "elapsed_seconds": 422.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.282432,
+      "dev_macro_f1": 0.8968455098699245,
+      "dev_accuracy": 0.8972623497322962,
+      "elapsed_seconds": 527.7
+    }
+  ],
+  "distillation": {
+    "temperature": 3.0,
+    "alpha": 0.6
+  },
+  "compression": {
+    "fp32": {
+      "bytes": 12787931,
+      "p50_ms": 0.2716,
+      "p95_ms": 0.3514,
+      "n": 9899,
+      "accuracy": 0.8972623497322962,
+      "macro_f1": 0.8968455098699245,
+      "temperature": 1.173671
+    },
+    "int8": {
+      "bytes": 3293213,
+      "p50_ms": 0.2211,
+      "p95_ms": 0.2973,
+      "n": 9899,
+      "accuracy": 0.8968582685119709,
+      "macro_f1": 0.8962582289394134,
+      "temperature": 1.175774
+    }
+  },
+  "temperature": 1.175774,
+  "dev_accuracy": 0.8968582685119709
+}

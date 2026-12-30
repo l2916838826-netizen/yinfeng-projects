@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>新闻分类 · 蜂窝头条</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/font.css">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/icons.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至主要内容</a>
+  <header class="site-header">
+    <div class="shell top">
+      <a class="brand" href="#classify" aria-label="蜂窝头条首页">
+        <img src="/static/mark.svg" width="36" height="36" alt="">蜂窝头条
+      </a>
+      <nav aria-label="主要页面">
+        <a href="#classify" data-view="classify">分类工作台</a>
+        <a href="#report" data-view="report">模型评测</a>
+        <a href="#history" data-view="history">历史记录</a>
+      </nav>
+      <div class="service">
+        <span id="service"><span class="dot"></span>本地服务</span>
+        <button class="plain" id="guide" type="button"><i data-icon="help"></i>使用指南</button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1" class="shell">
+    <noscript>请启用 JavaScript 后使用分类工作台。</noscript>
+    <div id="fatal" class="notice" role="alert" hidden></div>
+    <section id="classify" class="view" aria-labelledby="title">
+      <div class="page-title">
+        <h1 id="title">新闻分类</h1>
+        <div class="switch" role="group" aria-label="分类模式">
+          <button type="button" id="single-mode" aria-pressed="true"><i data-icon="note"></i>单条分类</button>
+          <button type="button" id="batch-mode" aria-pressed="false"><i data-icon="layers"></i>批量分类</button>
+        </div>
+      </div>
+      <div class="ts-spotlight">
+        <form id="editor" class="panel work">
+          <div class="section-title">
+            <h2><label for="news" id="text-label">新闻文本</label><span id="sample-label">示例</span></h2>
+            <div class="tools">
+              <button class="plain" type="button" id="sample"><i data-icon="shuffle"></i><span>换个示例</span></button>
+              <button class="plain" type="button" id="clear">清空</button>
+            </div>
+          </div>
+          <div class="input-shell">
+            <textarea id="news" maxlength="2000" placeholder="输入或粘贴一条新闻标题或导语…" spellcheck="false" aria-describedby="counter"></textarea>
+            <div class="input-footer">
+              <label for="file" class="file-label" id="file-label" hidden>
+                <i data-icon="upload"></i>导入 TXT / CSV
+                <input id="file" type="file" accept=".txt,.csv,text/plain,text/csv">
+              </label>
+              <span id="counter"></span>
+            </div>
+          </div>
+          <div id="evidence" class="evidence"></div>
+          <div class="form-row">
+            <label for="model" class="field-name">分类模型</label>
+            <label class="checkbox"><input id="save" type="checkbox" checked>保存到历史记录</label>
+          </div>
+          <div class="actions">
+            <div class="select-wrap"><i data-icon="cpu"></i><select id="model" required aria-label="分类模型"></select><i data-icon="chevron"></i></div>
+            <button type="submit" class="ts-button" id="submit"><i data-icon="scan"></i><span>开始分类</span><kbd>Ctrl ↵</kbd></button>
+          </div>
+          <div id="model-hint" class="muted" hidden></div>
+          <div class="notice" id="input-error" role="alert" hidden></div>
+        </form>
+        <section class="panel detail" id="result-panel" tabindex="-1" aria-labelledby="result-heading">
+          <div class="section-title">
+            <h2 id="result-heading">分类结果</h2>
+            <button type="button" class="plain" id="copy" disabled><i data-icon="copy"></i>复制结果</button>
+          </div>
+          <div id="result" aria-live="polite" aria-atomic="true"></div>
+        </section>
+      </div>
+      <section class="panel wide" id="comparison" hidden aria-labelledby="compare-label">
+        <div class="section-title">
+          <h2 id="compare-label">模型对比</h2>
+          <a href="#report" class="plain">查看模型评测<i data-icon="right"></i></a>
+        </div>
+        <div id="comparison-body"></div>
+      </section>
+      <section class="panel wide" id="batch-panel" aria-labelledby="batch-label" hidden>
+        <div class="section-title">
+          <h2 id="batch-label">逐条结果</h2>
+          <div class="tools">
+            <label class="checkbox" id="only-wrong-label" hidden><input type="checkbox" id="only-wrong">仅看错分</label>
+            <button class="plain" type="button" id="export-batch"><i data-icon="download"></i>导出 CSV</button>
+          </div>
+        </div>
+        <div id="batch-body"></div>
+      </section>
+    </section>
+    <section id="report" class="view" hidden aria-labelledby="report-title">
+      <div class="page-title"><h1 id="report-title">模型评测</h1>
+        <a href="/api/report" class="plain" download="hive-report.json"><i data-icon="download"></i>下载 JSON</a>
+      </div>
+      <div id="report-body"></div>
+    </section>
+    <section id="history" class="view" hidden aria-labelledby="history-title">
+      <div class="page-title"><h1 id="history-title">历史记录</h1>
+        <a class="plain" id="history-export" href="/api/history.csv" download><i data-icon="download"></i>导出 CSV</a>
+      </div>
+      <section class="panel wide" aria-label="筛选与查询">
+        <form class="filters" id="filters">
+          <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索新闻文本" aria-label="搜索新闻文本" maxlength="150"></label>
+          <select id="filter-label" aria-label="预测频道"><option value="">全部频道</option></select>
+          <select id="filter-model" aria-label="筛选模型"><option value="">全部模型</option></select>
+          <select id="reviewed" aria-label="复核状态">
+            <option value="0">全部状态</option>
+            <option value="pending">建议复核</option>
+            <option value="unreviewed">全部未复核</option>
+            <option value="1">仅已复核</option>
+          </select>
+          <button type="submit" class="outline">查询</button>
+          <button type="reset" class="plain">重置</button>
+        </form>
+        <div id="history-body"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+      <p class="note">记录仅存放在本机。点击新闻可复核频道、重新分类或删除记录。导出时优先使用复核标签。</p>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="section-title"><h2 id="dialog-title"></h2><button class="icon-only" id="close-dialog" type="button" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

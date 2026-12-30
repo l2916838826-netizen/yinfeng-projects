@@ -1,0 +1,24 @@
+{
+  "trees": 64,
+  "max_leaf_nodes": 2400,
+  "features": 15000,
+  "export_max_delta": 8.166492182493101e-08,
+  "labels": [
+    "财经",
+    "房产",
+    "股票",
+    "教育",
+    "科技",
+    "社会",
+    "时政",
+    "体育",
+    "游戏",
+    "娱乐"
+  ],
+  "temperature": 0.434761,
+  "train_sha256": "e0d81438254d4a4686b76d8278eb860ed0e2dee6af43b28017856b0f0294ec87",
+  "seed": 42,
+  "threads": 3,
+  "dev_accuracy": 0.8085665218708961,
+  "seconds": 41.59
+}

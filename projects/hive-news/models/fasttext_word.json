@@ -1,0 +1,51 @@
+{
+  "level": "word",
+  "subwords": true,
+  "trials": [
+    {
+      "lr": 0.45,
+      "epoch": 16,
+      "dim": 32,
+      "dev_accuracy": 0.9021113243761996
+    },
+    {
+      "lr": 0.7,
+      "epoch": 26,
+      "dim": 32,
+      "dev_accuracy": 0.9002929588847358
+    },
+    {
+      "lr": 0.28,
+      "epoch": 32,
+      "dim": 48,
+      "dev_accuracy": 0.9006970401050611
+    }
+  ],
+  "selected": {
+    "lr": 0.45,
+    "epoch": 16,
+    "dim": 32,
+    "dev_accuracy": 0.9021113243761996
+  },
+  "min_count": 3,
+  "features": 129032,
+  "export_max_delta": 0.0019292075541040843,
+  "labels": [
+    "财经",
+    "房产",
+    "股票",
+    "教育",
+    "科技",
+    "社会",
+    "时政",
+    "体育",
+    "游戏",
+    "娱乐"
+  ],
+  "temperature": 3.105332,
+  "train_sha256": "e0d81438254d4a4686b76d8278eb860ed0e2dee6af43b28017856b0f0294ec87",
+  "seed": 42,
+  "threads": 3,
+  "dev_accuracy": 0.9021113243761996,
+  "seconds": 73.95
+}

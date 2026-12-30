@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-train/
+local/
+instance/
+.env
+*.part
+.pytest_cache/
+.DS_Store
+
+# Optional release assets and local data
+checkpoints/
+models/qwen/
+*.sqlite*
+*.db
+*.log
+*.zip
+.env.*
+*.bin
+*.safetensors

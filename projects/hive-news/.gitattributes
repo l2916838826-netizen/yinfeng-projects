@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.onnx binary
+*.npz binary
+*.png binary
+*.gz binary
+models/vocab.txt -text
+examples/*.csv text eol=lf
