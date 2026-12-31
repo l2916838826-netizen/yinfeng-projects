@@ -37,6 +37,8 @@ Set-Location projects/qinghe-mall
 
 打开 [顾客商城](http://127.0.0.1:8090/) 和 [商家后台](http://127.0.0.1:8090/#/admin) 体验下单与接单。结束后运行 `.\stop.cmd`。
 
+要演示[异步下单与防超卖](projects/qinghe-mall/docs/异步下单与防超卖.md)，构建后用 Docker Compose 执行 `.\start-mq.cmd`，或[准备 Windows 组件](projects/qinghe-mall/docs/异步下单与防超卖.md#windows-本机组件)后执行 `.\start-mq-windows.cmd`。两个 Spring Boot 实例通过 RabbitMQ 分发下单请求，用 Redis 按商品加锁，在同一个 MySQL 事务里扣库存、创建订单并更新回执。附[双实例并发验收脚本](projects/qinghe-mall/scripts/check-mq.mjs)。
+
 [![青禾市集顾客商城首页](projects/qinghe-mall/docs/预览/商城首页.png)](projects/qinghe-mall/README.md)
 
 ## 本地数据

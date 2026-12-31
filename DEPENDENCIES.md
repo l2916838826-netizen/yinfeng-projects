@@ -35,3 +35,7 @@ Set-Location projects/qinghe-mall
 ```
 
 构建脚本先编译前端，再将网页和 Java 服务合并为一个可执行 JAR。默认使用内嵌 Tomcat 与 H2 文件数据库，无需单独安装数据库或应用服务器。MySQL 8 和 Redis 可按需启用。打开[顾客商城](http://127.0.0.1:8090/)与[商家后台](http://127.0.0.1:8090/#/admin)可演示完整订单流程，结束后运行 `.\stop.cmd`。
+
+**MQ 双实例演示**需要 MySQL、RabbitMQ 和 Redis。[compose.mq.yml](projects/qinghe-mall/compose.mq.yml) 提供独立的本机服务、数据卷及健康检查。构建后执行 `.\start-mq.cmd` 和 `.\stop-mq.cmd` 启停。使用已有中间件时可按[接入及测试步骤](projects/qinghe-mall/docs/异步下单与防超卖.md)设置环境变量后执行 `.\start-mq.cmd -External`。
+
+Windows x64 也可以按[本机依赖说明](projects/qinghe-mall/docs/异步下单与防超卖.md#windows-本机组件)准备组件。[准备脚本](projects/qinghe-mall/scripts/prepare-mq-windows.ps1)包含四个下载文件的名称与 SHA-256 校验值，完成后用 `.\start-mq-windows.cmd` 启动。

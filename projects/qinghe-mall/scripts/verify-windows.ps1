@@ -12,6 +12,7 @@ $env:MALL_PORT = "$Port"
 $env:MALL_BIND = '127.0.0.1'
 $env:MALL_DEMO = 'true'
 $env:MALL_REDIS = 'false'
+$env:MALL_ASYNC_ORDERS = 'false'
 $env:MALL_SECURE_COOKIE = 'false'
 $env:MALL_UPLOADS = './data/uploads'
 $env:SPRING_PROFILES_ACTIVE = 'restart-test'

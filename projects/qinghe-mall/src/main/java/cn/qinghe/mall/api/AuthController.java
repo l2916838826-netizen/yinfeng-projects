@@ -15,15 +15,16 @@ import static cn.qinghe.mall.config.SessionGuard.*;
 public class AuthController {
     private final Accounts accounts;
     @Value("${mall.demo}") boolean demo;
+    @Value("${mall.async-orders}") boolean asyncOrders;
 
     public AuthController(Accounts accounts) { this.accounts=accounts; }
 
-    public record SessionInfo(String csrf, User customer, User operator, boolean demo) {}
+    public record SessionInfo(String csrf, User customer, User operator, boolean demo, boolean asyncOrders) {}
 
     @GetMapping("/session")
     public SessionInfo session(HttpSession session) {
         return new SessionInfo(SessionGuard.csrf(session),accounts.active((Long)session.getAttribute(CUSTOMER)),
-            accounts.active((Long)session.getAttribute(OPERATOR)),demo);
+            accounts.active((Long)session.getAttribute(OPERATOR)),demo,asyncOrders);
     }
 
     @PostMapping("/login")

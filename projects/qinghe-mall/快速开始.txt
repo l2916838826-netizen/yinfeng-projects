@@ -18,6 +18,16 @@ GitHub 源码版请先安装 JDK 17+、Maven 3.9+、Node.js 22.13+ 及 pnpm 11.2
 商家后台　http://127.0.0.1:8090/#/admin
 店长账号　admin         密码　Qinghe@2026
 
+RabbitMQ 异步下单与 Redis 防超卖演示
+
+准备过本机 Windows 组件后，双击 start-mq-windows.cmd。首次准备方法见 docs\异步下单与防超卖.md。
+已运行 Docker 和 Compose 时也可选择 start-mq.cmd。两种模式使用各自的独立数据库。
+打开 http://127.0.0.1:18094/ 提交订单，打开 http://127.0.0.1:18095/#/admin 接收提醒。
+下单后先排队确认库存，成功后进入付款。可刷新查看进度，无需重复提交。
+结束时双击 stop-mq.cmd，保留独立数据库、上传图片和 .run\mq 目录下的本地配置。
+已有 MySQL、Redis 与 RabbitMQ 时，可按 docs\异步下单与防超卖.md 设置环境后执行 start-mq.cmd -External。
+普通 start.cmd 使用单机同步下单，不依赖以上三个服务。
+
 支付、退款、配送均为模拟操作。请使用虚构的地址和手机号。
 运行包已含前端、后端及嵌入式数据库。请勿双击 web 文件夹内的 index.html。
 若启动脚本受到系统限制，可在此文件夹打开终端，执行 java -jar target/qinghe-mall.jar，按 Ctrl+C 停止。

@@ -27,7 +27,7 @@ import {
   selected,
 } from '../store'
 import { api, ApiError, session, money, brief, notify } from '../http'
-import type { OrderView } from '../types'
+import type { OrderView, OrderReceipt } from '../types'
 import Empty from '../components/Empty.vue'
 const router = useRouter()
 const address = ref(basket.value.addresses[0]?.id || 0)
@@ -62,15 +62,26 @@ function submit() {
       return
     }
     try {
-      const result = await api<OrderView>('/me/orders', 'POST', {
+      const result = await api<OrderView | OrderReceipt>('/me/orders', 'POST', {
         requestId: data.token,
         addressId: address.value,
         items: data.items,
         remark: remark.value.trim(),
         expectedTotal: total.value,
         fromCart: data.fromCart,
+      }).catch(async (error) => {
+        // 提交响应丢失时，先按原请求号查收据，避免因网络抖动重复下单。
+        if (error instanceof ApiError && error.status === 0) {
+          const receipt = await api<OrderReceipt>('/me/order-requests/' + data.token).catch(() => null)
+          if (receipt) return receipt
+        }
+        throw error
       })
       orderPreview.value = null
+      if ('requestId' in result) {
+        await router.replace({ path: '/orders', query: { request: result.requestId } })
+        return
+      }
       if (data.fromCart)
         selected.value = selected.value.filter((id) => !data.items.some((l) => l.productId === id))
       await router.replace({ path: '/orders', query: { order: result.order.orderNo, pay: '1' } })
@@ -151,7 +162,9 @@ function submit() {
       </div>
       <div class="payment-label"><CheckCircle2 :size="17" />本地模拟支付</div>
       <p class="muted payment-hint">
-        <Info :size="15" />不会扣款或安排真实配送。提交后请在 {{ catalog.paymentMinutes }} 分钟内付款。
+        <Info :size="15" />不会扣款或安排真实配送。<template v-if="session.asyncOrders"
+          >提交后将排队确认库存。</template
+        >请在订单生成后 {{ catalog.paymentMinutes }} 分钟内付款。
       </p>
       <button class="btn primary full" :disabled="busy.has('order') || invalid" @click="submit">
         {{ busy.has('order') ? '提交中…' : '提交订单' }}

@@ -11,6 +11,7 @@ export interface Session {
   customer: User | null
   operator: User | null
   demo: boolean
+  asyncOrders: boolean
 }
 export interface Category {
   id: number
@@ -102,6 +103,14 @@ export interface OrderView {
   order: Order
   items: OrderItem[]
   events: OrderEvent[]
+}
+export interface OrderReceipt {
+  requestId: string
+  state: 'PENDING' | 'SUCCEEDED' | 'FAILED'
+  orderNo?: string
+  reason?: string
+  createdAt: string
+  deadline: string
 }
 export interface OrderPage {
   total: number

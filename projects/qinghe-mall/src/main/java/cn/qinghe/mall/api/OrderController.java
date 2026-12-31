@@ -5,6 +5,10 @@ import cn.qinghe.mall.model.Requests.*;
 import cn.qinghe.mall.service.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import cn.qinghe.mall.checkout.OrderSubmissions;
+import cn.qinghe.mall.checkout.Submission.Receipt;
+import org.springframework.http.ResponseEntity;
+import java.util.List;
 import org.springframework.web.bind.annotation.*;
 import static cn.qinghe.mall.config.SessionGuard.uid;
 
@@ -13,14 +17,28 @@ import static cn.qinghe.mall.config.SessionGuard.uid;
 public class OrderController {
     private final OrderService service;
     private final BasketService basket;
-    public OrderController(OrderService service, BasketService basket) {
+    private final OrderSubmissions submissions;
+    public OrderController(OrderService service, BasketService basket, OrderSubmissions submissions) {
         this.service=service;
         this.basket=basket;
+        this.submissions=submissions;
     }
 
     @PostMapping("/me/orders")
-    OrderView create(HttpServletRequest request, @Valid @RequestBody Checkout form) {
-        return service.create(uid(request),form);
+    ResponseEntity<?> create(HttpServletRequest request, @Valid @RequestBody Checkout form) {
+        long user = uid(request);
+        if (submissions.enabled()) return ResponseEntity.accepted().body(submissions.enqueue(user, form));
+        return ResponseEntity.ok(service.create(user, form));
+    }
+
+    @GetMapping("/me/order-requests/{requestId}")
+    Receipt progress(HttpServletRequest req, @PathVariable String requestId) {
+        return submissions.progress(uid(req), requestId);
+    }
+
+    @GetMapping("/me/order-requests")
+    List<Receipt> pending(HttpServletRequest req) {
+        return submissions.pending(uid(req));
     }
 
     @GetMapping("/me/orders")

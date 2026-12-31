@@ -123,3 +123,27 @@ CREATE TABLE IF NOT EXISTS order_event (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES shop_order(id)
 );
+
+-- 一条记录兼作持久化发件箱和顾客可查询的下单回执。终态清除包含备注的请求正文。
+CREATE TABLE IF NOT EXISTS order_submission (
+    ticket VARCHAR(32) PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    request_id VARCHAR(64) NOT NULL,
+    request_hash CHAR(64) NOT NULL,
+    address_hash CHAR(64) NOT NULL,
+    payload TEXT,
+    state VARCHAR(16) NOT NULL,
+    order_no VARCHAR(32),
+    reason VARCHAR(200),
+    attempts INT NOT NULL DEFAULT 0,
+    next_send_at TIMESTAMP(3) NOT NULL,
+    created_at TIMESTAMP(3) NOT NULL,
+    deadline TIMESTAMP(3) NOT NULL,
+    finished_at TIMESTAMP(3) NULL,
+    CONSTRAINT submission_once UNIQUE (user_id, request_id),
+    CONSTRAINT submission_state CHECK (state IN ('PENDING','SUCCEEDED','FAILED')),
+    FOREIGN KEY (user_id) REFERENCES app_user(id),
+    INDEX ix_submission_send (state, next_send_at),
+    INDEX ix_submission_deadline (state, deadline),
+    INDEX ix_submission_user (user_id, created_at)
+);

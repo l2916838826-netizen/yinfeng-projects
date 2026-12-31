@@ -10,6 +10,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $files = @(
     '.gitignore','.gitattributes','README.md','DEPENDENCIES.md','快速开始.txt','pom.xml','start.cmd','stop.cmd','build.cmd','target/qinghe-mall.jar',
+    'compose.mq.yml','start-mq.cmd','start-mq-windows.cmd','stop-mq.cmd',
     'web/.prettierrc.json','web/index.html','web/package.json','web/pnpm-lock.yaml','web/tsconfig.json',
     'web/vite.config.ts','web/playwright.config.ts'
 )
@@ -18,11 +19,11 @@ $paths = foreach ($file in $files) {
 }
 foreach ($folder in @('scripts','src','docs','web/src','web/public','web/tests')) {
     $paths += @(Get-ChildItem -LiteralPath (Join-Path $root $folder) -Recurse -File |
-        Where-Object { $_.Extension -in @('.java','.ps1','.sql','.properties','.yml','.json','.md','.txt','.ts','.css','.vue','.svg','.webp','.png') })
+        Where-Object { $_.Extension -in @('.java','.ps1','.mjs','.sql','.properties','.yml','.json','.md','.txt','.ts','.css','.vue','.svg','.webp','.png') })
 }
 $jar = [IO.Compression.ZipFile]::OpenRead((Join-Path $root 'target/qinghe-mall.jar'))
 try {
-    foreach ($resource in @('static/index.html','static/images/orange.webp','schema.sql','seed/products.json','cn/qinghe/mall/QingheApplication.class')) {
+    foreach ($resource in @('static/index.html','static/images/orange.webp','schema.sql','seed/products.json','cn/qinghe/mall/QingheApplication.class','cn/qinghe/mall/checkout/RabbitOrderRelay.class','cn/qinghe/mall/checkout/RedisStockLock.class')) {
         if (!$jar.GetEntry('BOOT-INF/classes/'+$resource)) { throw "JAR missing $resource. Run build.cmd." }
     }
 } finally { $jar.Dispose() }

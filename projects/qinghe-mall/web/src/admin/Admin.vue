@@ -72,7 +72,7 @@ function connect() {
   ws.onmessage = (e) => {
     const message = JSON.parse(e.data)
     if (message.kind === 'PING') return
-    if (['PAID', 'REMIND'].includes(message.kind)) notification.value = message
+    if (['PAID', 'REMIND', 'CANCELLED'].includes(message.kind)) notification.value = message
     else if (notification.value?.orderNo === message.orderNo) notification.value = null
     updated.value++
     window.dispatchEvent(new Event('merchant-notice'))

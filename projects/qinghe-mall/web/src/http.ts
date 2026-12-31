@@ -1,7 +1,13 @@
 import { ref } from 'vue'
 import type { Session, Status } from './types'
 
-export const session = ref<Session>({ csrf: '', customer: null, operator: null, demo: false })
+export const session = ref<Session>({
+  csrf: '',
+  customer: null,
+  operator: null,
+  demo: false,
+  asyncOrders: false,
+})
 export const toast = ref({ message: '', type: 'ok' as 'ok' | 'error' | 'info', key: 0 })
 let toastTimer = 0
 export function notify(message: string, type: 'ok' | 'error' | 'info' = 'ok') {

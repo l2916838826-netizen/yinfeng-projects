@@ -8,7 +8,7 @@
 
 [依赖文件与安装指南](DEPENDENCIES.md) · [数据库与接口文档](docs/开发与验收.md) · [首页预览](docs/预览/商城首页.png) · [商家后台预览](docs/预览/经营概览.png)
 
-公开仓库提供源代码。首次构建需要 JDK 17+、Maven 3.9+、Node.js 22.13+ 和 pnpm 11.25.0。默认使用内嵌 Tomcat 和 H2 文件数据库，MySQL 与 Redis 均可选。
+公开仓库提供源代码。首次构建需要 JDK 17+、Maven 3.9+、Node.js 22.13+ 和 pnpm 11.25.0。默认使用内嵌 Tomcat 和 H2 文件数据库。[MQ 双实例版](docs/异步下单与防超卖.md)另用 RabbitMQ、Redis 和 MySQL，包含排队页、回执查询、断线重试与并发验收。
 
 在 Windows PowerShell 中，从合集根目录执行以下命令。已在 `projects/qinghe-mall` 中时可跳过第一行。
 
@@ -29,6 +29,23 @@ Set-Location projects/qinghe-mall
 | 店员 | 店长在「账号管理」中新建 | 由店长指定 | 由店长指定 |
 
 演示账号可以分别在同一浏览器的两个标签页使用。顾客可自行注册新账号。店员可管理商品、分类与订单并查看报表，店长还可管理账号和切换营业状态。修改演示账号密码后请手动输入新密码。
+
+## 体验异步下单和分布式锁
+
+构建完成后，按本机条件选择一种入口。两个实例共享订单与库存，演示数据与默认 8090 单机版分开保存。
+
+| 运行环境 | 启动方式 |
+| --- | --- |
+| 已启动 Docker 和 Compose | `.\start-mq.cmd` |
+| [已准备 Windows 组件](docs/异步下单与防超卖.md#windows-本机组件) | `.\start-mq-windows.cmd` |
+| [使用已有中间件](docs/异步下单与防超卖.md#使用已有中间件) | `.\start-mq.cmd -External` |
+
+1. 在[商家后台 18095](http://127.0.0.1:18095/#/admin)用店长登录，在[顾客商城 18094](http://127.0.0.1:18094/)提交订单。
+2. 商城先返回排队回执。刷新页面仍能查询同一请求。库存确认后自动打开付款页，模拟支付后另一实例的店长会收到提醒。
+3. 仅在可丢弃的测试库运行 `node scripts/check-mq.mjs`。12 位顾客各提交两次，竞争 3 件库存。脚本校验恰好创建 3 单、库存归零、双端重复取消后恢复 3 件。
+4. 执行 `.\stop-mq.cmd` 停止双实例。自管的外部中间件会保持原样。
+
+[设计与故障测试](docs/异步下单与防超卖.md) · [中间件配置](compose.mq.yml) · [电脑排队页](docs/预览/异步下单.png) · [手机排队页](docs/预览/手机异步下单.png)
 
 ![青禾市集电脑首页](docs/预览/商城首页.png)
 
@@ -54,6 +71,7 @@ Set-Location projects/qinghe-mall
 | `data/qinghe.mv.db` | 默认 H2 文件数据库，首次运行时生成 |
 | `data/uploads/` | 后台上传的商品图和分类图 |
 | `.run/server.log`、`.run/server.err.log` | 脚本启动的本次服务日志 |
+| `.run/mq/`、`data/mq-uploads/` | 双实例启动状态、日志、本地凭据及共用上传目录，请勿公开 |
 | `src/main/java/cn/qinghe/mall/` | 接口、业务逻辑、配置和 MyBatis SQL |
 | `src/main/resources/` | 数据表、配置和初始商品 |
 | `web/src/`、`web/public/` | Vue 组件、样式和本地静态资源 |

@@ -7,6 +7,8 @@ data/
 .run/
 *.log
 .env
+.env.*
+*.env
 .idea/
 .vscode/
 *.iml

@@ -1,0 +1,54 @@
+# Local middleware only. Windows starts both Java instances on the host.
+services:
+  mysql:
+    image: mysql:8.4.8
+    ports:
+      - "127.0.0.1:33191:3306"
+    environment:
+      MYSQL_DATABASE: qinghe
+      MYSQL_USER: qinghe
+      MYSQL_PASSWORD: ${QH_DB_PASS:?Set QH_DB_PASS}
+      MYSQL_ROOT_PASSWORD: ${QH_ROOT_PASS:?Set QH_ROOT_PASS}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=tcp -h 127.0.0.1 -u qinghe qinghe -e 'SELECT 1'"]
+      interval: 4s
+      timeout: 5s
+      retries: 36
+      start_period: 20s
+
+  rabbitmq:
+    image: rabbitmq:4.4.2-alpine
+    hostname: qinghe-rabbit
+    ports:
+      - "127.0.0.1:15673:5672"
+    environment:
+      RABBITMQ_DEFAULT_USER: qinghe
+      RABBITMQ_DEFAULT_PASS: ${QH_RABBIT_PASS:?Set QH_RABBIT_PASS}
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 24
+      start_period: 15s
+
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+    environment:
+      REDISCLI_AUTH: ${QH_REDIS_PASS:?Set QH_REDIS_PASS}
+    command: ["sh", "-ec", "exec redis-server --requirepass \"$$REDISCLI_AUTH\" --maxmemory-policy noeviction"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql-data:
+  rabbit-data:

@@ -1,4 +1,4 @@
-cn.qinghe:qinghe-mall:jar:1.0.0
+cn.qinghe:qinghe-mall:jar:1.1.0
 +- org.springframework.boot:spring-boot-starter-web:jar:3.5.16:compile
 |  +- org.springframework.boot:spring-boot-starter:jar:3.5.16:compile
 |  |  +- org.springframework.boot:spring-boot:jar:3.5.16:compile
@@ -56,6 +56,11 @@ cn.qinghe:qinghe-mall:jar:1.0.0
 |     +- org.springframework:spring-oxm:jar:6.2.19:compile
 |     +- org.springframework:spring-context-support:jar:6.2.19:compile
 |     \- org.slf4j:slf4j-api:jar:2.0.18:compile
++- org.springframework.boot:spring-boot-starter-amqp:jar:3.5.16:compile
+|  \- org.springframework.amqp:spring-rabbit:jar:3.2.12:compile
+|     +- org.springframework.amqp:spring-amqp:jar:3.2.12:compile
+|     |  \- org.springframework.retry:spring-retry:jar:2.0.13:compile
+|     \- com.rabbitmq:amqp-client:jar:5.25.0:compile
 +- org.springframework.security:spring-security-crypto:jar:6.5.11:compile
 +- org.mybatis.spring.boot:mybatis-spring-boot-starter:jar:3.0.5:compile
 |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:3.5.16:compile

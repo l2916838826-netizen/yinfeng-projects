@@ -22,6 +22,8 @@ public class CatalogService {
     private final ObjectMapper json;
     private final ImageStore files;
     @Value("${mall.redis}") boolean cacheEnabled;
+    @Value("${mall.async-orders}") boolean asyncOrders;
+    @Value("${mall.mq.queue}") String queue;
     @Value("${mall.free-shipping}") int freeShipping;
     @Value("${mall.shipping-fee}") int shippingFee;
     @Value("${mall.payment-minutes}") private int paymentMinutes;
@@ -38,7 +40,7 @@ public class CatalogService {
 
     public Catalog list(boolean admin) {
         Shop shop=db.shop();
-        String key="qinghe:catalog:v1:"+shop.catalogVersion();
+        String key="qinghe:catalog:v1:"+(asyncOrders ? queue+":" : "")+shop.catalogVersion();
         if (!admin && cacheEnabled) {
             try {
                 String cached=redis.opsForValue().get(key);
